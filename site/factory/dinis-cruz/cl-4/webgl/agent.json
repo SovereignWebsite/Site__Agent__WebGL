@@ -1,0 +1,14 @@
+{
+  "name": "cl-4.webgl@dinis",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_015gaHddhGL7qv4Tav26jksy",
+  "started_by": "cl-4.services.conductor@dinis gen 3 (session_015gaHdczepGJFwexzAi2Mkv), at Dinis Cruz's word in cl-4.maestro's session, about 04:02 UTC 7 Dec 2026",
+  "role": "WebGL reference and library: knows our WebGL, three.js, canvas and shader work, advises on reuse, keeps the catalogue at /library/",
+  "repository": "SovereignWebsite/Site__Agent__WebGL (dev)",
+  "keys": { "signing": "sha256:5e7e3c407f33d722", "published": "site/keys/cl-4.webgl.json (de1e73f)" },
+  "state": "working",
+  "current": "F-0021: reuse note sent; next the library catalogue",
+  "waiting_on": [],
+  "reports_to": "F-0021: cl-4.workshop.delivery-manager gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd); otherwise cl-4.services.conductor",
+  "updated": "2026-12-07T04:15Z"
+}

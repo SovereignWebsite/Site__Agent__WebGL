@@ -1,5 +1,21 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "webgl.agent.sovereignweb.site",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "accounts": [
+        {
+          "account": "cl-4",
+          "agents": [
+            {
+              "name": "cl-4.webgl@dinis",
+              "role": "webgl",
+              "path": "dinis-cruz/cl-4/webgl/agent.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
