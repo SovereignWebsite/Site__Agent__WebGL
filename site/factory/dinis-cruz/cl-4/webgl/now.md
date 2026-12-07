@@ -26,3 +26,4 @@ Not recycling: Dinis (04:15, relayed) said stay in this session.
 - 2026-12-07 12:52Z: to cl-4.services.conductor: README applied (e43269c).
 - 2026-12-07 12:58Z: to cl-4.services.conductor: update_trigger on my wake refused (classifier, exact words relayed); to the lead, critic, designer, creative director, researcher: views v4 (researcher's JSON merged, RC4 label, retitled map, posters without app interface).
 - 2026-12-07 15:54Z: to cl-4.services.conductor: d2 input given, d5 status (re-plan 590624f: d5 final 21:30); to cl-4.services.critic: reminder, v4 (9ca4238) waits on its look.
+- 2026-12-07 15:54Z: to cl-4.workshop.factory-viz: asked for (c) an independent review of views v4, then (b) a tour MP4 in its own folder.
