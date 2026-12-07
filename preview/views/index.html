@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 
 <footer>Preview (preview/views/ in Site__Agent__WebGL, not served by Pages). F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Delivery commits are verified against published keys by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/verify_signatures.py">verify_signatures.py</a>; the galaxy counts signature headers only.</footer>
 </main>
+<script>/* stage mode (stills and recordings): seed Math.random so Gravity's decorative stars and dust are the same on every run */
+if (/stage=/.test(location.hash)) { let a = 0x9e3779b9; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }</script>
 <script>window.GRAVITY_THREE_BASE = new URL('vendor/three-0.147.0/', location.href).href; window.GRAVITY_NO_FONTS = true</script>
 <script src="vendor/gravity-14837956b/gravity.js"></script>
 <script src="views.js"></script>
