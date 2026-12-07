@@ -23,12 +23,25 @@ import json, re, sys, collections
 ALIASES = {"black-hat": "F-0021", "delivery-sites": "F-0024"}   # production folders named by slug, not by F-number
 FNUM = re.compile(r"(?i)\bf-?(00\d\d)\b")
 AREA = re.compile(r"site/factory/([^/]+)/([^/]+)/")
+# Agent ids left out or masked: another owner's agents (the extractor masks them as owner-N; there is no consent record,
+# so they are left out, as Factory City does), malformed trailers, and ids that carry what may be a private person's name.
+WITHHELD_NAMES = ["donna-freed"]
+def safe_path(p):
+    """Folders only, never file names (some carry people's names), and the folder after people/ masked."""
+    return re.sub(r"(^|/)people/[^/]+", r"\1people/<id>", p)
+def keep(agent):
+    return bool(agent) and "owner-" not in agent and "(masked)" not in agent and ("." in agent or "@" in agent)
+def clean(agent):
+    for n in WITHHELD_NAMES:
+        if n in (agent or ""): return agent.replace(n, "client-name-withheld")
+    return agent
 
 def acct(agent):
     """cl-4.workshop.blackhat@dinis -> cl-4; maestro.b@account-b.dinis -> account-b; conductor.b@SovereignWebsite.dinis -> b"""
     if not agent: return "unknown"
     local, _, dom = agent.partition("@")
     if re.match(r"cl-\d+\.", local): return local.split(".")[0]
+    if re.match(r"[a-z]\.", local): return "account-" + local[0]
     m = re.match(r"(account-[a-z])\.", dom)
     if m: return m.group(1)
     tail = local.split(".")[-1]
@@ -50,6 +63,11 @@ def deliveries_of(paths):
 def main(src, dst):
     T = json.load(open(src))
     E = T["events"]
+    for e in E:
+        for k in ("from", "to", "decided_by", "checked_by"):
+            if isinstance(e.get(k), str): e[k] = clean(e[k])
+        if e.get("mentions"): e["mentions"] = [clean(m) for m in e["mentions"] if keep(m)]
+    E = [e for e in E if e["kind"] != "commit" or keep(e.get("from"))]
     commits = [e for e in E if e["kind"] == "commit" and e.get("from")]
     # galaxy
     ag = collections.defaultdict(lambda: {"n": 0, "sig": 0, "repos": collections.Counter(), "first": None, "last": None})
@@ -102,13 +120,13 @@ def main(src, dst):
             cross = 0; shared = set()
             for c in mine:
                 for p in c.get("paths", []):
-                    parts = p.split("/"); tops[c["repo"].split("/")[1] + ":" + "/".join(parts[:3 if parts[0] in ("site", "productions") else 2])] += 1
+                    parts = safe_path(p).split("/"); tops[c["repo"].split("/")[1] + ":" + "/".join(parts[:3 if parts[0] in ("site", "productions") else 2])] += 1
                     m = AREA.match(p)
                     if m and m.group(1) == "dinis-cruz" and acct(a).startswith("cl-") and m.group(2).startswith("cl-") and m.group(2) != acct(a): cross += 1
-                    if len(writers.get((c["repo"], p), ())) > 1: shared.add(c["repo"].split("/")[1] + ":" + p)
+                    if len(writers.get((c["repo"], p), ())) > 1: shared.add((c["repo"].split("/")[1] + ":" + safe_path(p.rsplit("/", 1)[0] + "/" if "/" in p else "/"), p))
             per[a] = {"n": len(mine), "n_scope": sum(1 for c in mine if id(c) in inscope), "sig": sum(1 for c in mine if c.get("sig_header")),
                       "repos": dict(rep.most_common()), "tops": dict(tops.most_common(8)), "files": sum(c.get("n_paths", 0) for c in mine),
-                      "cross_account_paths": cross, "shared_files": sorted(shared)[:12], "n_shared": len(shared),
+                      "cross_account_paths": cross, "shared_files": [f"{d} ({n} file{'s' if n > 1 else ''})" for d, n in collections.Counter(d for d, _ in shared).most_common(12)], "n_shared": len(shared),
                       "account": acct(a), "role": role(a)}
         ment = collections.Counter()
         for e in E:

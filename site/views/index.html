@@ -34,7 +34,9 @@ button.link{border:0;background:none;padding:0;color:var(--accent);text-decorati
 .bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}select{font:inherit;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 input[type=range]{flex:1;min-width:12rem}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1rem}@media (max-width:900px){.split{grid-template-columns:1fr}}
-#map{width:100%;height:clamp(520px,70vh,880px);display:block;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#map{width:100%;height:clamp(520px,70vh,880px);display:block;border:1px solid #2c2a44;border-radius:12px;background:#07060d}
+body.stage-map #map,body.stage-galaxy #galaxy{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;border:0;border-radius:0}body.stage-map,body.stage-galaxy{overflow:hidden}
+.tag{font-size:.8rem;color:var(--muted)}.tag b{color:var(--fg)}
 #panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:1rem}
 .key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin:.4rem 0}.key i{display:inline-block;width:1.4rem;height:.25rem;vertical-align:middle;margin-right:.35rem;border-radius:2px}
 table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{font-weight:600}
@@ -52,6 +54,8 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 
 <h2>1. The galaxy: every agent</h2>
 <p class="lead">Each centre is an account; each node an agent id that committed since 19 Nov 2026; teal if every one of its commits carries a signature header, red if not. Lines are hand-overs on the Factory board and now.md lines naming another agent. Click an account to fly in, an agent for its details. Drawn with Gravity (from SGit-AI__Website__Web-Summit, Apache 2.0, vendored here).</p>
+<p class="tag" id="gtag"></p>
+<noscript><p><img src="posters/galaxy-1920x1080.jpg" alt="The galaxy of every agent id by account" width="1920" height="1080" style="width:100%;height:auto"></p></noscript>
 <div id="galaxy" role="img" aria-label="Galaxy of every agent id, grouped by account; the same facts are in the tables below."></div>
 <p class="small">Open one delivery:</p>
 <div class="chips" id="chips"></div>
@@ -59,12 +63,13 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <h2 id="delivery">2. One delivery</h2>
 <div class="bar"><label for="pick">Delivery</label> <select id="pick"></select> <button type="button" id="play">Play</button> <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the delivery"></div>
 <p class="small" id="dtitle"></p>
-<div class="key"><span><i style="background:var(--accent)"></i>commits, agent to repository (thicker: more)</span><span><i style="background:var(--mint)"></i>two agents wrote the same file</span><span><i style="background:var(--hot)"></i>Factory hand-over</span><span>timeline: green ticks phase steps, red feedback; ○ decision in Dinis's words, ● decided by an agent</span></div>
+<div class="key"><span><i style="background:#d81ebf"></i>magenta: an agent at work (commits, agent to repository; thicker: more)</span><span><i style="background:#4b7caa"></i>teal: a repository (a boundary), or Dinis (a person)</span><span><i style="background:#5ff0c4"></i>mint: a hand-over on the Factory board, a signed decision, a phase step</span><span><i style="background:#7fb2e0"></i>blue-grey: two agents wrote the same file</span><span><i style="background:#ff5c8a"></i>coral: a commit without a signature header</span><span>timeline: ○ teal ring a decision in Dinis's words, ● mint an agent's decision</span></div>
 <div class="split">
 <canvas id="map" aria-describedby="maptext"></canvas>
 <aside id="panel" aria-live="polite"></aside>
 </div>
 <p class="small muted" id="maptext"></p>
+<noscript><p><img src="posters/f-0021-map-1920x1080.jpg" alt="The F-0021 delivery map: agents, repositories and hand-overs" width="1920" height="1080" style="width:100%;height:auto"></p></noscript>
 
 <h2>3. Blast radius</h2>
 <p class="lead">For each agent of the delivery, everything it committed while the delivery ran (first to last commit touching the delivery's files): which repositories and folders, how many files, which files another agent of the team also wrote, and any write into another account's area.</p>

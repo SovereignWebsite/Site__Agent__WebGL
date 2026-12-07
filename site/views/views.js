@@ -11,7 +11,9 @@
   const short = (a) => String(a || '').replace(/@.*$/, '')
   const fmt = (t) => String(t || '').replace('T', ' ').replace(/:\d\d(\.\d+)?Z$/, ' UTC').replace(/Z$/, ' UTC')
   const ms = (t) => Date.parse(t)
-  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()
+  // the F-0021 colour grammar (AgileCell__Studio__Workshop productions/black-hat/film/engine.js): magenta an agent at work,
+  // teal a person or a boundary held, amber the gap or risk, coral went wrong, mint signed, checked, done. The stage is always dark.
+  const C = { ink: '#07060d', line: '#2c2a44', mute: '#9a98b4', text: '#ffffff', magenta: '#d81ebf', teal: '#4b7caa', tealhi: '#7fb2e0', mint: '#5ff0c4', amber: '#ffbf47', coral: '#ff5c8a', sky: '#7fb2e0' }
   let D = null, cur = null, sel = null, T = 1, playing = false, last = 0
   let readyOk; window.viewsReady = new Promise((ok) => { readyOk = ok })
 
@@ -27,7 +29,9 @@
     for (const f of ids) chips.append(el('button', { type: 'button', class: 'chip', onclick: () => go(f) }, f + ' · ' + D.deliveries[f].team.length + ' agents'))
     pick.addEventListener('change', () => go(pick.value))
     const h = new URLSearchParams(location.hash.slice(1))
+    if (h.get('stage')) document.body.classList.add('stage-' + h.get('stage'))
     go(h.get('d') && D.deliveries[h.get('d')] ? h.get('d') : (D.deliveries['F-0021'] ? 'F-0021' : ids[0]), true)
+    $('gtag').textContent = D.counts.agents + ' agent ids, ' + D.counts.commits.toLocaleString('en-GB') + ' commits. Source: public git, ' + (D.made_from.sources || []).length + ' repositories, read ' + fmt(D.made_from.generated_at) + '. Illustrative: the orbits, positions and moving lights are drawn for the eye; the counts, colours and links are data.'
     galaxy()
     readyOk(true)
   }
@@ -47,18 +51,21 @@
     Gravity.mount($('galaxy'), {
       lang: 'en',
       data: { core: { label: 'The Factory' }, centres, nodes, flows, feed: hand.slice(0, 30), at: D.made_from.generated_at },
-      strings: { agents: ['Agentes', 'Agent ids'], noPol: ['Sem assinatura', 'Some commits unsigned'], withPol: ['Assinados', 'All commits signed'], people: ['Contas', 'Accounts'], msgsN: ['Mensagens', 'Flows'] },
+      strings: { agents: ['Agentes', 'Agent ids'], noPol: ['Sem assinatura', 'Some commits unsigned'], withPol: ['Assinados', 'All commits signed'], people: ['Contas', 'Accounts'], msgsN: ['Mensagens', 'Flows'], lTeam: ['A fábrica', 'The Factory'], lPerson: ['Conta', 'Account'], lPol: ['Agente, tudo assinado', 'Agent, every commit signed'], lNo: ['Agente, nem tudo assinado', 'Agent, some commits unsigned'], lMsg: ['Fluxos', 'Hand-overs and mentions'], policy: ['ASSINADO', 'SIGNED'], noPolicy: ['SEM ASSINATURA', 'UNSIGNED'], allPol: ['TUDO ASSINADO', 'ALL SIGNED'] },
       detail: (id, api) => { const a = D.agents.find((x) => x.id === id); if (!a) return '<div class="ai"><b>' + api.esc(id) + '</b></div>'
         const ds = Object.entries(D.deliveries).filter(([, v]) => v.team.includes(id)).map(([k]) => k)
         return '<div class="ai"><b>' + api.esc(a.id) + '</b><p class="note">' + a.n + ' commits, ' + a.sig + ' carry a signature; ' + api.esc(fmt(a.first)) + ' to ' + api.esc(fmt(a.last)) + '</p><p class="note">Repositories: ' + api.esc(Object.entries(a.repos).map(([r, n]) => r + ' ' + n).join(', ')) + '</p><p class="note">Deliveries: ' + api.esc(ds.join(', ') || 'none found in paths') + '</p></div>' },
       views: []
     })
+    // the library's Ask box has no back end here: hide it
+    const hideAsk = () => { const r = $('galaxy').shadowRoot; if (!r) return; r.querySelectorAll('input[placeholder], textarea').forEach((i) => { const b = i.parentElement; if (b) b.style.display = 'none' }) }
+    setTimeout(hideAsk, 300); setTimeout(hideAsk, 2000)
   }
 
   // ---------- level 2: one delivery ----------
   function go (f, quiet) {
     cur = D.deliveries[f]; cur.id = f; sel = null; T = 1; playing = false
-    $('pick').value = f; history.replaceState(null, '', '#d=' + f)
+    const hp = new URLSearchParams(location.hash.slice(1)); hp.set('d', f); $('pick').value = f; history.replaceState(null, '', '#' + hp.toString())
     if (!quiet) $('delivery').scrollIntoView({ behavior: 'smooth' })
     layout(); tables(); drawMap(T); panel()
     $('play').textContent = 'Play'
@@ -72,6 +79,7 @@
     const rl = Object.keys(repos).sort((a, b) => repos[b] - repos[a])
     L = { team, repos, rl, A: {}, R: {} }
   }
+  function lab (a) { const r = (cur.agents[a] || {}).role || short(a); const i = r.indexOf('.'); return i > 0 ? r.slice(i + 1) : r }
   function grp (a) { const r = (cur.agents[a] || {}).role || short(a); return r.split('.')[0] }
   function place (W, H) {
     const top = 46, bot = H - 70, n = L.team.length, m = L.rl.length
@@ -86,7 +94,9 @@
     const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H)
     place(W, H)
     const t0 = ms(cur.from), t1 = ms(cur.to), now = t0 + (t1 - t0) * t
-    const fg = css('--fg'), muted = css('--muted'), line = css('--line'), acc = css('--accent'), hot = css('--hot'), mint = css('--mint')
+    const fg = C.text, muted = C.mute, line = C.line, acc = C.magenta, mint = C.mint
+    x.fillStyle = C.ink; x.fillRect(0, 0, W, H)
+    const fs = Math.max(12, Math.round(W / 90)), fb = Math.max(13, Math.round(W / 70))
     // edges agent -> repository, weighted by commits up to now (blast radius)
     const w = {}; let shown = 0
     for (const k of cur.commits) { if (ms(k[0]) > now) break; shown++; const key = k[1] + '|' + k[2]; w[key] = (w[key] || 0) + 1 }
@@ -96,38 +106,39 @@
     x.globalAlpha = 1
     // co-writes: two agents wrote the same file (left arcs)
     for (const p of cur.cowrites) { const A = L.A[p.a], B = L.A[p.b]; if (!A || !B) continue; const on = !sel || sel === p.a || sel === p.b
-      x.strokeStyle = mint; x.globalAlpha = on ? Math.min(0.85, 0.25 + p.files / 10) : 0.1; x.lineWidth = Math.min(5, 0.8 + p.files / 3)
+      x.strokeStyle = C.sky; x.globalAlpha = on ? Math.min(0.85, 0.25 + p.files / 10) : 0.1; x.lineWidth = Math.min(5, 0.8 + p.files / 3)
       const dy = Math.abs(B.y - A.y); x.beginPath(); x.moveTo(A.x - 10, A.y); x.bezierCurveTo(A.x - 30 - dy * 0.35, A.y, B.x - 30 - dy * 0.35, B.y, B.x - 10, B.y); x.stroke() }
     x.globalAlpha = 1
     // hand-overs on the Factory board (arrows), shown once their time has passed
     for (const h of cur.handovers) { if (ms(h.t) > now) continue; const A = L.A[h.from], B = L.A[h.to]; if (!A || !B) continue
-      x.strokeStyle = hot; x.lineWidth = 2.2; x.setLineDash([6, 4]); x.beginPath(); x.moveTo(A.x - 10, A.y); x.quadraticCurveTo(A.x - 140, (A.y + B.y) / 2, B.x - 10, B.y); x.stroke(); x.setLineDash([]) }
+      x.strokeStyle = mint; x.lineWidth = 2.6; x.setLineDash([6, 4]); x.beginPath(); x.moveTo(A.x - 10, A.y); x.quadraticCurveTo(A.x - 140, (A.y + B.y) / 2, B.x - 10, B.y); x.stroke(); x.setLineDash([]) }
     // sparks: commits within the last slice of time fly from agent to repository
     const span = (t1 - t0) * 0.02
     for (const k of cur.commits) { const tk = ms(k[0]); if (tk > now) break; if (now - tk > span) continue; const A = L.A[k[1]], R = L.R[k[2]]; if (!A || !R) continue
       const u = (now - tk) / span, px = A.x + (R.x - A.x) * u, py = A.y + (R.y - A.y) * (u * u * (3 - 2 * u))
-      x.fillStyle = k[6] ? hot : acc; x.globalAlpha = 1 - u * 0.6; x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill() }
+      x.fillStyle = k[5] ? acc : C.coral; x.globalAlpha = 1 - u * 0.6; x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill() }
     x.globalAlpha = 1
     // agents
     const cnt = {}; for (const k of cur.commits) { if (ms(k[0]) > now) break; cnt[k[1]] = (cnt[k[1]] || 0) + 1 }
-    x.font = '12px system-ui, sans-serif'; x.textBaseline = 'middle'
+    x.font = fs + 'px Inter, system-ui, sans-serif'; x.textBaseline = 'middle'
     let g = null
     for (const a of L.team) { const A = L.A[a], n = cnt[a] || 0, on = !sel || sel === a
-      if (grp(a) !== g) { g = grp(a); x.fillStyle = muted; x.textAlign = 'left'; x.font = '600 11px system-ui, sans-serif'; x.fillText(g.toUpperCase(), 8, A.y - 14); x.font = '12px system-ui, sans-serif' }
+      if (grp(a) !== g) { g = grp(a); x.fillStyle = muted; x.textAlign = 'left'; x.font = '600 ' + (fs - 1) + 'px Inter, system-ui, sans-serif'; x.fillText(g.toUpperCase(), 8, A.y); x.font = fs + 'px Inter, system-ui, sans-serif' }
       x.fillStyle = n ? acc : line; x.globalAlpha = on ? 1 : 0.35; x.beginPath(); x.arc(A.x, A.y, 4 + Math.min(10, Math.sqrt(n) * 1.3), 0, 7); x.fill()
-      x.fillStyle = fg; x.textAlign = 'right'; x.fillText(((cur.agents[a] || {}).role || short(a)) + '  ' + n, A.x - 18, A.y); x.globalAlpha = 1 }
+      x.fillStyle = fg; x.textAlign = 'right'; x.fillText(lab(a) + '  ' + n, A.x - 18, A.y); x.globalAlpha = 1 }
     // repositories
     x.textAlign = 'left'
     for (const r of L.rl) { const R = L.R[r], n = Object.entries(w).filter(([k]) => k.endsWith('|' + r)).reduce((s, [, v]) => s + v, 0)
-      x.fillStyle = n ? fg : line; x.fillRect(R.x - 6, R.y - 6, 12, 12); x.fillStyle = n ? fg : muted; x.fillText(r.replace(/^Site__|^AgileCell__/, '') + '  ' + n, R.x + 12, R.y) }
+      x.fillStyle = n ? C.teal : line; x.fillRect(R.x - 6, R.y - 6, 12, 12); x.fillStyle = n ? C.tealhi : muted; x.fillText(r.replace(/^Site__|^AgileCell__/, '') + '  ' + n, R.x + 12, R.y) }
     // timeline: steps (phase and state), decisions (Dinis's own in white ring, delegated filled), the play head
     const ty = H - 30, tx0 = 40, tx1 = W - 40, X = (tt) => tx0 + (tx1 - tx0) * (ms(tt) - t0) / (t1 - t0 || 1)
     x.strokeStyle = line; x.lineWidth = 2; x.beginPath(); x.moveTo(tx0, ty); x.lineTo(tx1, ty); x.stroke()
-    for (const s of cur.steps) { const sx = X(s.t); if (sx < tx0 || sx > tx1) continue; x.fillStyle = s.kind === 'feedback' ? hot : mint; x.fillRect(sx - 1.5, ty - 12, 3, 12) }
-    for (const d of cur.decisions) { const sx = X(d.t); x.strokeStyle = fg; x.fillStyle = fg; x.beginPath(); x.arc(sx, ty + 10, 3.5, 0, 7); d.decided_by === 'Dinis Cruz' ? x.stroke() : x.fill() }
-    const hx = tx0 + (tx1 - tx0) * t; x.strokeStyle = hot; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, ty - 18); x.lineTo(hx, ty + 16); x.stroke()
-    x.fillStyle = muted; x.textAlign = 'left'; x.fillText(fmt(cur.from), tx0, ty + 24); x.textAlign = 'right'; x.fillText(fmt(cur.to), tx1, ty + 24)
-    x.fillStyle = fg; x.textAlign = 'center'; x.font = '600 13px system-ui, sans-serif'; x.fillText(fmt(new Date(now).toISOString()) + '   ' + shown + ' of ' + cur.commits.length + ' commits', W / 2, 18)
+    for (const s of cur.steps) { const sx = X(s.t); if (sx < tx0 || sx > tx1) continue; x.fillStyle = s.kind === 'feedback' ? C.teal : mint; x.fillRect(sx - 1.5, ty - 12, 3, 12) }
+    for (const d of cur.decisions) { const sx = X(d.t); x.strokeStyle = C.tealhi; x.fillStyle = mint; x.lineWidth = 2; x.beginPath(); x.arc(sx, ty + 10, 4, 0, 7); d.decided_by === 'Dinis Cruz' ? x.stroke() : x.fill() }
+    const hx = tx0 + (tx1 - tx0) * t; x.strokeStyle = fg; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, ty - 18); x.lineTo(hx, ty + 16); x.stroke()
+    x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'left'; x.fillText(fmt(cur.from), tx0, ty + 24); x.textAlign = 'right'; x.fillText(fmt(cur.to), tx1, ty + 24)
+    x.fillStyle = fg; x.textAlign = 'left'; x.font = '700 ' + fb + 'px Inter, system-ui, sans-serif'; x.fillText(cur.id + '  ' + shown + ' of ' + cur.commits.length + ' commits  ' + fmt(new Date(now).toISOString()), 16, fb)
+    x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'right'; x.fillText('Source: public git, ' + ((D.made_from.sources || []).length) + ' repositories, read ' + fmt(D.made_from.generated_at) + '. Real times; nothing staged.', W - 16, fb)
     $('maptext').textContent = cur.id + ' at ' + fmt(new Date(now).toISOString()) + ': ' + shown + ' commits by ' + Object.keys(cnt).length + ' agents into ' + new Set(Object.keys(w).map((k) => k.split('|')[1])).size + ' repositories.'
   }
   window.seek = (t) => { t = Math.max(0, Math.min(1, t)); const s = $('scrub'); if (s) s.value = Math.round(t * 1000); drawMap(t) }
