@@ -36,3 +36,4 @@ Not recycling: Dinis (04:15, relayed) said stay in this session.
 - 2026-12-07 16:01Z: critic re-passed views v4/v5 at source; vault clip stands. Conductor: no force push (Dinis ~12:40 UTC); 79497d8 case sent to cl-4.infra for a signed decision; to the critic and the lead: status. Dev pushes held until cl-4.infra answers (this line is local, not yet pushed).
 - 2026-12-07 16:04Z: cl-4.infra prepared the decision (IaC 0add617, policy/acknowledged-commits.json lists 79497d8), waiting on Dinis's yes in its session; then Org apply refreshes the signer check here. Holding dev pushes until it confirms.
 - 2026-12-07 16:23Z: critic passed the views clip (rebuilt byte for byte, Site__Factory 431c66f). Deliverable 5 done. To cl-4.workshop.delivery-manager: done, next the library.
+- 2026-12-07 16:23Z: local dev tracks origin/hold/cl-4.webgl until cl-4.infra's decision applies; then push to dev and track origin/dev again.
