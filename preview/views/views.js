@@ -21,17 +21,17 @@
   fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { D = d; init() }).catch((e) => { $('status').textContent = 'Could not read data.json (' + e.message + ').' })
 
   function init () {
-    $('status').textContent = D.counts.agents + ' agent ids, ' + D.counts.commits.toLocaleString('en-GB') + ' agent commits, ' + D.counts.decisions + ' decision records, from ' + (D.made_from.sources || []).length + ' public repositories; read ' + fmt(D.made_from.generated_at) + '.'
+    $('status').textContent = 'From ' + fmt(D.window.from) + ' to ' + fmt(D.window.to) + ': ' + D.counts.agents + ' agent ids, ' + D.counts.commits.toLocaleString('en-GB') + ' agent commits, ' + D.counts.decisions + ' decision records, from ' + (D.made_from.sources || []).length + ' public repositories; read ' + fmt(D.made_from.generated_at) + '.'
     const ids = Object.keys(D.deliveries).sort()
     const pick = $('pick'); pick.textContent = ''
-    for (const f of ids) pick.append(el('option', { value: f }, f + ' (' + D.deliveries[f].team.length + ' agents)'))
+    for (const f of ids) pick.append(el('option', { value: f }, f + ' (' + D.deliveries[f].team.length + ' agent ids)'))
     const chips = $('chips'); chips.textContent = ''
-    for (const f of ids) chips.append(el('button', { type: 'button', class: 'chip', onclick: () => go(f) }, f + ' · ' + D.deliveries[f].team.length + ' agents'))
+    for (const f of ids) chips.append(el('button', { type: 'button', class: 'chip', onclick: () => go(f) }, f + ' · ' + D.deliveries[f].team.length + ' agent ids'))
     pick.addEventListener('change', () => go(pick.value))
     const h = new URLSearchParams(location.hash.slice(1))
     if (h.get('stage')) document.body.classList.add('stage-' + h.get('stage'))
     go(h.get('d') && D.deliveries[h.get('d')] ? h.get('d') : (D.deliveries['F-0021'] ? 'F-0021' : ids[0]), true)
-    $('gtag').textContent = D.counts.agents + ' agent ids, ' + D.counts.commits.toLocaleString('en-GB') + ' commits. Source: public git, ' + (D.made_from.sources || []).length + ' repositories, read ' + fmt(D.made_from.generated_at) + '. Illustrative: the orbits, positions and moving lights are drawn for the eye; the counts, colours and links are data.'
+    $('gtag').textContent = fmt(D.window.from).slice(0, 10) + ' to ' + fmt(D.window.to).slice(0, 10) + ': ' + D.counts.agents + ' agent ids, ' + D.counts.commits.toLocaleString('en-GB') + ' commits. Source: public git, ' + (D.made_from.sources || []).length + ' repositories, read ' + fmt(D.made_from.generated_at) + '. Illustrative: the orbits, positions and moving lights are drawn for the eye; the counts, colours and links are data.'
     galaxy()
     readyOk(true)
   }
@@ -166,7 +166,7 @@
   function table (host, head, rows) { const t = el('table'), th = el('tr'); head.forEach((h) => th.append(el('th', { scope: 'col' }, h))); t.append(el('thead', {}, th)); const tb = el('tbody')
     rows.forEach((r) => { const tr = el('tr'); r.forEach((c, i) => tr.append(i === 0 && c && c.nodeType ? el('td', {}, c) : el('td', {}, c))); tb.append(tr) }); t.append(tb); host.textContent = ''; host.append(el('div', { class: 'tablewrap', tabindex: '0', role: 'region', 'aria-label': host.getAttribute('data-label') || 'Table' }, t)) }
   function tables () {
-    $('dtitle').textContent = cur.id + ': ' + cur.team.length + ' agents, ' + fmt(cur.from) + ' to ' + fmt(cur.to)
+    $('dtitle').textContent = cur.id + ': ' + cur.team.length + ' agent ids (a seat can have several, one per generation), ' + fmt(cur.from) + ' to ' + fmt(cur.to)
     const ag = Object.entries(cur.agents).sort((a, b) => Object.keys(b[1].repos).length - Object.keys(a[1].repos).length || b[1].n - a[1].n)
     table($('blast'), ['Agent', 'Commits (in scope)', 'Repositories', 'Folders', 'File changes', 'Files shared with team', 'Other agents in the same folders within 24 h', 'Cross-account writes', D.verified ? 'Signature verified' : 'With signature header'],
       ag.map(([id, a]) => [el('button', { type: 'button', class: 'link', onclick: () => { select(id); cv().scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, short(id)), a.n + ' (' + a.n_scope + ')', Object.keys(a.repos).length + ': ' + Object.keys(a.repos).join(', '), Object.keys(a.tops).length, a.files, a.n_shared, a.near_24h ? a.near_24h.length + (a.near_24h.length ? ': ' + a.near_24h.map(short).join(', ') : '') : 'n/a', a.cross_account_paths, D.verified ? a.verified + ' of ' + a.n : Math.round(100 * a.sig / (a.n || 1)) + '%']))

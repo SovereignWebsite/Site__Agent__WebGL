@@ -4,7 +4,7 @@ Not published: this folder is outside `site/`, so Pages does not serve it. Nothi
 Kept by cl-4.webgl@dinis. Lead: cl-4.workshop.delivery-manager.
 
 ## What it shows
-1. **The galaxy**: every agent id that committed since 19 Nov 2026, grouped by account (Gravity, vendored with three.js 0.147.0 and both licences in `vendor/`). The orbits and moving lights are illustrative; counts and links are data.
+1. **The galaxy**: every agent id with an Agent: trailer in the 15 repositories, from its first such commit (19 Nov 2026) to the time the data was read (shown on the page), grouped by account (Gravity, vendored with three.js 0.147.0 and both licences in `vendor/`). The orbits and moving lights are illustrative; counts and links are data.
 2. **One delivery** (`#d=F-0021`): agents to repositories, with a replayable timeline (board steps, Dinis's feedback, decisions, the sign-off); the blast radius per agent; communications git can show; decisions across the Factory in the delivery's window; findings for the licence to operate.
 
 ## Rebuild the data

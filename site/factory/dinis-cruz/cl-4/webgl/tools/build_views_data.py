@@ -144,7 +144,8 @@ def main(src, dst, verify=None, research=None):
             cross = 0; shared = set()
             for c in mine:
                 for p in c.get("paths", []):
-                    parts = safe_path(p).split("/"); tops[c["repo"].split("/")[1] + ":" + "/".join(parts[:3 if parts[0] in ("site", "productions") else 2])] += 1
+                    parts = safe_path(p).split("/")[:-1] or ["(top folder)"]   # folders only: the file name is dropped
+                    tops[c["repo"].split("/")[1] + ":" + "/".join(parts[:3 if parts[0] in ("site", "productions") else 2])] += 1
                     m = AREA.match(p)
                     if m and m.group(1) == "dinis-cruz" and acct(a).startswith("cl-") and m.group(2).startswith("cl-") and m.group(2) != acct(a): cross += 1
                     if len(writers.get((c["repo"], p), ())) > 1: shared.add((c["repo"].split("/")[1] + ":" + safe_path(p.rsplit("/", 1)[0] + "/" if "/" in p else "/"), p))
@@ -183,6 +184,7 @@ def main(src, dst, verify=None, research=None):
         for x in a: a[x]["verified"] = sum(1 for c in v["commits"] if c[1] == x and c[5] == 2)
     out = {"verified": bool(V), "made_from": {"tool": "AgileCell__Studio__Workshop productions/black-hat/research/tools/extract-timeline.py --paths",
                          "generated_at": T.get("generated_at"), "since": T.get("since"), "sources": T.get("sources")},
+           "window": {"from": min(c["t"] for c in commits), "to": max(c["t"] for c in commits)},
            "counts": {"agents": len(agents), "commits": len(commits), "flows": len(gflows), "decisions": len(decisions), "letters": len(letters)},
            "agents": agents, "flows": gflows, "letters": letters, "deliveries": dels}
     json.dump(out, open(dst, "w"), separators=(",", ":"))
