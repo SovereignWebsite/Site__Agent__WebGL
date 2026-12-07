@@ -7,6 +7,18 @@ The ask (Dinis, relayed in the F-0021 brief): agents flying around like a city o
 
 **Short answer:** do not start a new renderer. Gravity already draws exactly that shape (centres, the nodes that orbit them, flows of travelling light between them, a feed of messages), takes plain JSON, and runs from one file with no build. F-0014 already has a frame-exact recorder that turns it into video. What is missing is only a small adapter from our Factory data to Gravity's JSON.
 
+## 0. Added 04:45 UTC: the closest existing piece, the AWS swarm replay
+
+Found while cataloguing: `SovereignWebsite/Site__Platform__AWS` at `f1c659025285a452253539543ffb082461abfc0f`, `docs/swarm/` and `docs/viz/` (no LICENSE file; our own work, made by the AWS Platform agents 23 Nov 2026). It already does most of F-0021's "the factory being built, from real data":
+
+- `docs/swarm/extract.py` (standard library only) builds `data/replay.json` from public sources: git history (commits, signatures, `Agent:` and `Claude-Session:` trailers, files touched), the team schedule and log, the keeper's policy. Output for that night: 50 agents, 1,318 events (1,140 commits, 100 hand-offs, 29 wakes, 23 moves, 22 spawns, messages). Each agent has `parent`, `born`, `status`. No transcripts, no message bodies.
+- `docs/swarm/verify_signatures.py`: checks each commit against the Factory's `team/keys.json` (own key, other key, unsigned...).
+- `docs/viz/player.mjs`: a tested player for steps `{i, t, from, to, kind}`: travels between agents and pulses on one; play, pause, back, next, 0.25x to 16x; clock injected (so it works with F-0014's `vt.js`).
+- `docs/swarm/view/` (index.html, view.js): a 2D canvas replay, no dependencies, data as text only. Rendered here at 04:43: agents appear as they are spawned and packets travel along hand-offs ([aws-swarm-replay.jpg](aws-swarm-replay.jpg)).
+- `docs/swarm/2026-11-23__storyboard.md`: **a seven-scene storyboard for exactly this film, built on Gravity**: "one agent, one owner's word", spawns, hand-offs landing on the keeper, sixteen agents in 21 seconds, the closing numbers. It also states the plan: pin gravity.js, a play head over replay.json feeding Gravity's `refresh()` per moment.
+
+Suggestion: point `extract.py` at our F-0021 repositories (its account letter and agent-name rules are AWS-specific: `SUFFIX`, `account()`), feed its replay into the Gravity mapping below, record with F-0014's recorder.
+
 ## 1. Gravity: the renderer to reuse (first choice)
 
 - **Where:** `SGit-AI/SGit-AI__Website__Web-Summit` at `14837956b85679db514e1482e3c62c1bd601f19c`, `lib/gravity/latest/gravity.js` (545 lines, one classic script, `window.Gravity`). Pinned copy: `lib/gravity/v0/v0.1/v0.1.0/gravity.js`. Docs: `content/lib/gravity.md` (data fields and options tables).
