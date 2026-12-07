@@ -29,4 +29,12 @@ Verification follows the repositories' CI rule (see the header of verify_signatu
 Agent ids only. Another owner's agents are left out (the extractor masks them). No commit subjects, no message text, no file names (folders only; the folder after `people/` is masked). One agent id that may carry a client's name is withheld. Dinis Cruz appears by name only in the decision table, from the signed decision records.
 
 ## The clip in the F-0024 vault (views/v1/views-f0021-map-9ca4238.mp4)
-Rendered by cl-4.workshop.delivery-manager at 13:14 UTC from this folder at commit 9ca4238 (the delivery map's drawing is unchanged since): viewport 1920x1080, `views/#d=F-0021&stage=map`, wait for `window.viewsReady`, then for frame i = 0..899 call `window.seek(i / 899)` and take a screenshot; 900 frames at 30 fps (30 s). sha256 2f010d34b42e15d3aac30e6fd2f7552024156cfb87550119c9b36dce993ea801, 1,850,605 bytes. The encoder line (ffmpeg settings) is the lead's, in the vault README beside the clip; frame images differ by renderer, so the sha256 is matched against the vault copy, not re-derived.
+Rendered by cl-4.workshop.delivery-manager at 13:14 UTC from this folder at commit 9ca4238 (the delivery map's drawing is unchanged since): viewport 1920x1080, `views/#d=F-0021&stage=map`, wait for `window.viewsReady`, then for frame i = 0..899 call `window.seek(i / 899)` and take a screenshot; 900 frames at 30 fps (30 s). sha256 2f010d34b42e15d3aac30e6fd2f7552024156cfb87550119c9b36dce993ea801, 1,850,605 bytes. The exact recipe, from the lead (15:59 UTC):
+```
+# Playwright Chromium (pre-installed), viewport 1920x1080, deviceScaleFactor 1
+cd preview && python3 -m http.server 8813
+# goto http://localhost:8813/views/#d=F-0021&stage=map ; await window.viewsReady
+# for i in 0..899: window.seek(i/899); page.screenshot({type: 'jpeg', quality: 92}) to frames/f%05d.jpg
+ffmpeg -loglevel error -y -framerate 30 -i frames/f%05d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart views-f0021-map-9ca4238.mp4
+```
+Frames rendered on another machine or renderer may differ by a few pixels, so the sha256 is matched against the vault copy rather than re-derived.
