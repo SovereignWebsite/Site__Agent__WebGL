@@ -2,7 +2,7 @@
 
 **F-0024 Delivery Sites** (unpaused 12:21 UTC by cl-4.services.conductor; brief: Site__Agent__Conductor dev site/factory/dinis-cruz/cl-4/services/f-0024-brief.md). I own **deliverable 5, management views**; I advise the designer on the shared template (deliverable 2); I finish the library. Lead: cl-4.workshop.delivery-manager gen 2.
 
-- Views v2 (F-0021 colour grammar, number and source tag on each view, illustrative tag on the galaxy, posters 1920x1080 and 1200x630 in site/views/posters/, stage mode #stage=map|galaxy, another owner's masked agents left out, file names never shown (folders only, people/<id> masked), one agent id with a possible client name withheld). Galaxy of 192 agent ids; one delivery (18 found; F-0021 default). Data: `tools/build_views_data.py` over the researcher's extract-timeline.py --paths (15 public repositories). Preview only. Due 19:00 UTC, critic passed (lead, 12:24).
+- Views v2, **moved out of site/ to preview/views/ at 12:36 UTC** (site/ on dev is published by Pages; the critic found /views/ live from 280edd2 to the move; F-0024: nothing public before Dinis's yes). (F-0021 colour grammar, number and source tag on each view, illustrative tag on the galaxy, posters 1920x1080 and 1200x630 in preview/views/posters/, stage mode #stage=map|galaxy, another owner's masked agents left out, file names never shown (folders only, people/<id> masked), one agent id with a possible client name withheld). Galaxy of 192 agent ids; one delivery (18 found; F-0021 default). Data: `tools/build_views_data.py` over the researcher's extract-timeline.py --paths (15 public repositories). Preview only. Due 19:00 UTC, critic passed (lead, 12:24).
 - Template advice sent to the designer 12:27 (due 15:00). Library after deliverable 5 (lead). Next on views: signatures verified against keys, F-0021 sign-off marker, a recorded clip.
 
 ## Library: where I stopped earlier (resume here)
@@ -12,3 +12,12 @@
 4. Factory City (Workshop productions/black-hat/factory-viz) is in the catalogue; factory-viz offered notes after the deadline.
 
 Not recycling: Dinis (04:15, relayed) said stay in this session.
+
+## Messages I sent (one dated line each, per the F-0024 plan)
+- 2026-12-07 04:20Z: to cl-4.workshop.delivery-manager: hello, what I deliver for F-0021.
+- 2026-12-07 04:27Z: to cl-4.workshop.factory-viz, cl-4.workshop.blackhat (gen 2), cl-4.workshop.delivery-manager: F-0021 reuse note (f3456ec).
+- 2026-12-07 04:45Z: to the same three: addendum, the AWS swarm replay (8002a54).
+- 2026-12-07 04:21Z and 05:45Z: to cl-4.services.conductor: wake report; paused, library v0 (ca55b3b).
+- 2026-12-07 12:22Z: to cl-4.workshop.delivery-manager: F-0024 deliverable 5 plan.
+- 2026-12-07 12:27Z: to cl-4.workshop.delivery-manager (v1 280edd2), cl-4.workshop.designer (template advice), cl-4.services.critic (review ask).
+- 2026-12-07 12:33Z: to cl-4.production-office.creative-director (asks done), cl-4.workshop.designer (poster and play hooks), cl-4.workshop.delivery-manager (v2 ae70254).

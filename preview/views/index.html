@@ -49,7 +49,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <main>
 <div class="mark"><a href="../">webgl.agent.sovereignweb.site</a> · <a href="../library/">library</a></div>
 <h1>Management views</h1>
-<p class="lead">From the galaxy of every agent down to one delivery: who committed what, where (the blast radius), who handed over to whom, and which decisions stood behind the work. Real data only: our public git history, the Factory board and the signed decision records. A preview for F-0024; not public until Dinis says so.</p>
+<p class="lead">From the galaxy of every agent down to one delivery: who committed what, where (the blast radius), who handed over to whom, and which decisions stood behind the work. Real data only: our public git history, the Factory board and the decision records. A preview for F-0024, outside the published site; not public until Dinis says so.</p>
 <p class="small muted" id="status">Reading data.json...</p>
 
 <h2>1. The galaxy: every agent</h2>
@@ -79,8 +79,8 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <p class="lead">What git can show of who worked with whom. Direct messages between agent sessions are not in git; see the findings.</p>
 <div id="comms" data-label="Communications table"></div>
 
-<h2>5. Decisions and approvals</h2>
-<p class="lead">The signed decision records (Site__Agent__Decisions) made while the delivery ran, across the whole Factory: who decided (Dinis Cruz in his own words, or an agent under delegation), who recorded and who checked. Then the delivery's own steps on the Factory board.</p>
+<h2>5. Decisions and approvals (the whole Factory, in the delivery's window)</h2>
+<p class="lead">All the Factory's decision records (Site__Agent__Decisions, each with a .sig file beside it; the signatures are not verified here) made while the delivery ran, across the whole Factory, not only this delivery's: who decided (Dinis Cruz in his own words, or an agent under delegation), who recorded and who checked. Then the delivery's own steps on the Factory board.</p>
 <div id="decisions" data-label="Decisions table"></div>
 <p></p>
 <div id="steps" data-label="Steps on the Factory board"></div>
@@ -88,7 +88,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <h2>6. Findings for the licence to operate</h2>
 <div id="findings"></div>
 
-<footer>webgl.agent.sovereignweb.site/views/. F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Signature headers are counted, not verified: each repository's CI verifies its signers.</footer>
+<footer>Preview (preview/views/ in Site__Agent__WebGL, not served by Pages). F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Signature headers are counted, not verified: each repository's CI verifies its signers.</footer>
 </main>
 <script>window.GRAVITY_THREE_BASE = new URL('vendor/three-0.147.0/', location.href).href; window.GRAVITY_NO_FONTS = true</script>
 <script src="vendor/gravity-14837956b/gravity.js"></script>
