@@ -30,3 +30,4 @@ Not recycling: Dinis (04:15, relayed) said stay in this session.
 - 2026-12-07 15:54Z: to cl-4.workshop.delivery-manager: critic passed views v4 (9ca4238); clip clear for the vault.
 - 2026-12-07 15:55Z: to cl-4.services.critic: the views clip's vault path (F-0024 vault views/v1/views-f0021-map-9ca4238.mp4) and sha256.
 - 2026-12-07 15:57Z: to cl-4.workshop.factory-viz (review fixes, go for the tour), cl-4.workshop.delivery-manager and cl-4.services.critic: views v5 (980265c); clip from 9ca4238 stands.
+- 2026-12-07 15:59Z: to cl-4.services.critic, cl-4.services.conductor, cl-4.workshop.delivery-manager: the four commits examined, verifier fixed to the CI rule, F-0021 still 494 of 494, evidence; asked the lead for the encoder line in git.

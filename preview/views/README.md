@@ -17,7 +17,7 @@ python3 -I $B/build_views_data.py timeline.json preview/views/data.json verify.j
 ```
 The last argument (comma-separated, optional) is the researcher's per-delivery file (research/tools/management-views.py): its communications, board steps, decisions and 24-hour blast radius replace this script's own for that delivery; commits, agents and verification stay as computed here.
 `repos.txt`: the extractor's default repositories plus SovereignWebsite/Site__Agent__WebGL.
-The global git config in our containers routes ssh signing to the environment's own program; `verify_signatures.py` passes `gpg.ssh.program=ssh-keygen` so verification works.
+Verification follows the repositories' CI rule (see the header of verify_signatures.py): keys as they were before each commit, the principal must be the agent in the trailer, and Claude-Session must match the key's session. The global git config in our containers routes ssh signing to the environment's own program; `verify_signatures.py` passes `gpg.ssh.program=ssh-keygen` so verification works.
 
 ## Stills and clips
 - Serve this folder's parent (`cd preview && python3 -m http.server 8813`).
@@ -27,3 +27,6 @@ The global git config in our containers routes ssh signing to the environment's 
 
 ## Consent
 Agent ids only. Another owner's agents are left out (the extractor masks them). No commit subjects, no message text, no file names (folders only; the folder after `people/` is masked). One agent id that may carry a client's name is withheld. Dinis Cruz appears by name only in the decision table, from the signed decision records.
+
+## The clip in the F-0024 vault (views/v1/views-f0021-map-9ca4238.mp4)
+Rendered by cl-4.workshop.delivery-manager at 13:14 UTC from this folder at commit 9ca4238 (the delivery map's drawing is unchanged since): viewport 1920x1080, `views/#d=F-0021&stage=map`, wait for `window.viewsReady`, then for frame i = 0..899 call `window.seek(i / 899)` and take a screenshot; 900 frames at 30 fps (30 s). sha256 2f010d34b42e15d3aac30e6fd2f7552024156cfb87550119c9b36dce993ea801, 1,850,605 bytes. The encoder line (ffmpeg settings) is the lead's, in the vault README beside the clip; frame images differ by renderer, so the sha256 is matched against the vault copy, not re-derived.

@@ -85,7 +85,8 @@ def merge_research(dels, R):
 def main(src, dst, verify=None, research=None):
     T = json.load(open(src))
     V = json.load(open(verify))["commits"] if verify else {}
-    VC = {"verified": 2, "unverified": 1, "none": 0}
+    def vcode(x):   # 2 verified, 1 a signature that does not verify (reason kept in "unverified"), 0 none
+        return 2 if x == "verified" else 0 if x == "none" else 1
     E = T["events"]
     for e in E:
         for k in ("from", "to", "decided_by", "checked_by"):
@@ -171,7 +172,7 @@ def main(src, dst, verify=None, research=None):
                  for e in E if e.get("request") == f and e["kind"] in ("phase", "request-state", "feedback")]
         dels[f] = {"from": t0, "to": t1, "team": team, "agents": per,
                    "commits": [[c["t"], c["from"], c["repo"].split("/")[1], c["ref"], c.get("n_paths", 0),
-                                VC.get(V.get(c["repo"].split("/")[1] + ":" + c["ref"]), 1 if c.get("sig_header") else 0) if V else (1 if c.get("sig_header") else 0),
+                                vcode(V.get(c["repo"].split("/")[1] + ":" + c["ref"])) if V else (1 if c.get("sig_header") else 0),
                                 1 if id(c) in inscope else 0] for c in win],
                    "signoff": SIGNOFF.get(f),
                    "mentions": [{"from": a, "to": b, "count": n} for (a, b), n in ment.most_common()],
@@ -180,6 +181,7 @@ def main(src, dst, verify=None, research=None):
     for rp in (research or "").split(","):
         if rp: merge_research(dels, json.load(open(rp)))
     for f, v in dels.items():
+        v["unverified"] = [{"repo": c[2], "ref": c[3], "agent": c[1], "t": c[0], "why": V.get(c[2] + ":" + c[3], "")} for c in v["commits"] if V and c[5] != 2]
         a = v["agents"]
         for x in a: a[x]["verified"] = sum(1 for c in v["commits"] if c[1] == x and c[5] == 2)
     out = {"verified": bool(V), "made_from": {"tool": "AgileCell__Studio__Workshop productions/black-hat/research/tools/extract-timeline.py --paths",
