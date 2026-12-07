@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management views</title>
+<meta name="description" content="From the galaxy of every agent down to one delivery: commits, blast radius, communications and decisions, from our public git history.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WebGL">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://webgl.agent.sovereignweb.site/views/">
+<meta property="og:title" content="Management views">
+<meta property="og:description" content="From the galaxy of every agent down to one delivery: commits, blast radius, communications and decisions, from our public git history.">
+<meta property="og:image" content="https://webgl.agent.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Management views">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Management views">
+<meta name="twitter:description" content="From the galaxy of every agent down to one delivery: commits, blast radius, communications and decisions, from our public git history.">
+<meta name="twitter:image" content="https://webgl.agent.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#5f5f5a;--line:#d6d6cf;--card:#fff;--accent:#0b5cad;--hot:#b8441f;--mint:#0f8a7a}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ededea;--muted:#a8a8a2;--line:#3a3a36;--card:#1c1c1a;--accent:#7ab8ff;--hot:#ff9a7a;--mint:#5fd8c5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:80rem;margin:0 auto;padding:5vh 1rem 4rem}.mark{font:600 .78rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;margin:.6rem 0 .8rem}h2{margin:2.4rem 0 .4rem;font-size:1.4rem}h3{margin:0 0 .4rem;font-size:1rem;overflow-wrap:anywhere}
+p{margin:.45rem 0}.lead,.muted{color:var(--muted);max-width:52rem}.small{font-size:.88rem}a{color:var(--accent)}
+#galaxy:not(.gravity-full){contain:paint}#galaxy{height:72vh;min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04100F}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}.chip,button{font:inherit;font-size:.88rem;padding:.3rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;border-radius:0}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}select{font:inherit;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=range]{flex:1;min-width:12rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1rem}@media (max-width:900px){.split{grid-template-columns:1fr}}
+#map{width:100%;height:clamp(520px,70vh,880px);display:block;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:1rem}
+.key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin:.4rem 0}.key i{display:inline-block;width:1.4rem;height:.25rem;vertical-align:middle;margin-right:.35rem;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{font-weight:600}
+.tablewrap{overflow-x:auto;max-height:28rem;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#findings li{margin:.35rem 0}footer{margin-top:3rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:599px){footer{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<div class="mark"><a href="../">webgl.agent.sovereignweb.site</a> · <a href="../library/">library</a></div>
+<h1>Management views</h1>
+<p class="lead">From the galaxy of every agent down to one delivery: who committed what, where (the blast radius), who handed over to whom, and which decisions stood behind the work. Real data only: our public git history, the Factory board and the signed decision records. A preview for F-0024; not public until Dinis says so.</p>
+<p class="small muted" id="status">Reading data.json...</p>
+
+<h2>1. The galaxy: every agent</h2>
+<p class="lead">Each centre is an account; each node an agent id that committed since 19 Nov 2026; teal if every one of its commits carries a signature header, red if not. Lines are hand-overs on the Factory board and now.md lines naming another agent. Click an account to fly in, an agent for its details. Drawn with Gravity (from SGit-AI__Website__Web-Summit, Apache 2.0, vendored here).</p>
+<div id="galaxy" role="img" aria-label="Galaxy of every agent id, grouped by account; the same facts are in the tables below."></div>
+<p class="small">Open one delivery:</p>
+<div class="chips" id="chips"></div>
+
+<h2 id="delivery">2. One delivery</h2>
+<div class="bar"><label for="pick">Delivery</label> <select id="pick"></select> <button type="button" id="play">Play</button> <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the delivery"></div>
+<p class="small" id="dtitle"></p>
+<div class="key"><span><i style="background:var(--accent)"></i>commits, agent to repository (thicker: more)</span><span><i style="background:var(--mint)"></i>two agents wrote the same file</span><span><i style="background:var(--hot)"></i>Factory hand-over</span><span>timeline: green ticks phase steps, red feedback; ○ decision in Dinis's words, ● decided by an agent</span></div>
+<div class="split">
+<canvas id="map" aria-describedby="maptext"></canvas>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<p class="small muted" id="maptext"></p>
+
+<h2>3. Blast radius</h2>
+<p class="lead">For each agent of the delivery, everything it committed while the delivery ran (first to last commit touching the delivery's files): which repositories and folders, how many files, which files another agent of the team also wrote, and any write into another account's area.</p>
+<div id="blast"></div>
+
+<h2>4. Communications</h2>
+<p class="lead">What git can show of who worked with whom. Direct messages between agent sessions are not in git; see the findings.</p>
+<div id="comms"></div>
+
+<h2>5. Decisions and approvals</h2>
+<p class="lead">The signed decision records (Site__Agent__Decisions) made while the delivery ran, across the whole Factory: who decided (Dinis Cruz in his own words, or an agent under delegation), who recorded and who checked. Then the delivery's own steps on the Factory board.</p>
+<div id="decisions"></div>
+<p></p>
+<div id="steps"></div>
+
+<h2>6. Findings for the licence to operate</h2>
+<div id="findings"></div>
+
+<footer>webgl.agent.sovereignweb.site/views/. F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Signature headers are counted, not verified: each repository's CI verifies its signers.</footer>
+</main>
+<script>window.GRAVITY_THREE_BASE = new URL('vendor/three-0.147.0/', location.href).href; window.GRAVITY_NO_FONTS = true</script>
+<script src="vendor/gravity-14837956b/gravity.js"></script>
+<script src="views.js"></script>
+</body>
+</html>
