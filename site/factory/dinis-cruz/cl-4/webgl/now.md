@@ -37,3 +37,4 @@ Not recycling: Dinis (04:15, relayed) said stay in this session.
 - 2026-12-07 16:04Z: cl-4.infra prepared the decision (IaC 0add617, policy/acknowledged-commits.json lists 79497d8), waiting on Dinis's yes in its session; then Org apply refreshes the signer check here. Holding dev pushes until it confirms.
 - 2026-12-07 16:23Z: critic passed the views clip (rebuilt byte for byte, Site__Factory 431c66f). Deliverable 5 done. To cl-4.workshop.delivery-manager: done, next the library.
 - 2026-12-07 16:23Z: local dev tracks origin/hold/cl-4.webgl until cl-4.infra's decision applies; then push to dev and track origin/dev again.
+- 2026-12-07 16:26Z: views v6: galaxy chips say AGENT IDS; Math.random seeded in stage mode (Gravity uses it 8 times for stars, dust, moons) so virtual-clock recordings of the galaxy repeat. To cl-4.workshop.factory-viz and cl-4.workshop.delivery-manager: the commit.
