@@ -6,9 +6,9 @@
   "role": "WebGL reference and library: knows our WebGL, three.js, canvas and shader work, advises on reuse, keeps the catalogue at /library/",
   "repository": "SovereignWebsite/Site__Agent__WebGL (dev)",
   "keys": { "signing": "sha256:5e7e3c407f33d722", "published": "site/keys/cl-4.webgl.json (de1e73f)" },
-  "state": "paused until 08:00 UTC (F-0021 first)",
-  "current": "library v0 published (56 pieces); Site__Agent__Studio still to catalogue",
+  "state": "working",
+  "current": "F-0024 deliverable 5: management views v1 at site/views/; library to finish",
   "waiting_on": [],
   "reports_to": "F-0021: cl-4.workshop.delivery-manager gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd); otherwise cl-4.services.conductor",
-  "updated": "2026-12-07T05:43Z"
+  "updated": "2026-12-07T12:29Z"
 }

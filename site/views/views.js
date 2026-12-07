@@ -150,7 +150,7 @@
 
   // ---------- tables ----------
   function table (host, head, rows) { const t = el('table'), th = el('tr'); head.forEach((h) => th.append(el('th', { scope: 'col' }, h))); t.append(el('thead', {}, th)); const tb = el('tbody')
-    rows.forEach((r) => { const tr = el('tr'); r.forEach((c, i) => tr.append(i === 0 && c && c.nodeType ? el('td', {}, c) : el('td', {}, c))); tb.append(tr) }); t.append(tb); host.textContent = ''; host.append(el('div', { class: 'tablewrap' }, t)) }
+    rows.forEach((r) => { const tr = el('tr'); r.forEach((c, i) => tr.append(i === 0 && c && c.nodeType ? el('td', {}, c) : el('td', {}, c))); tb.append(tr) }); t.append(tb); host.textContent = ''; host.append(el('div', { class: 'tablewrap', tabindex: '0', role: 'region', 'aria-label': host.getAttribute('data-label') || 'Table' }, t)) }
   function tables () {
     $('dtitle').textContent = cur.id + ': ' + cur.team.length + ' agents, ' + fmt(cur.from) + ' to ' + fmt(cur.to)
     const ag = Object.entries(cur.agents).sort((a, b) => Object.keys(b[1].repos).length - Object.keys(a[1].repos).length || b[1].n - a[1].n)
