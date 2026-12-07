@@ -35,7 +35,7 @@ button.link{border:0;background:none;padding:0;color:var(--accent);text-decorati
 input[type=range]{flex:1;min-width:12rem}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1rem}@media (max-width:900px){.split{grid-template-columns:1fr}}
 #map{width:100%;height:clamp(520px,70vh,880px);display:block;border:1px solid #2c2a44;border-radius:12px;background:#07060d}
-body.stage-map #map,body.stage-galaxy #galaxy{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;border:0;border-radius:0}body.stage-map,body.stage-galaxy{overflow:hidden}
+body.stage-map #map,body.stage-galaxy #galaxy{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;border:0;border-radius:0}body.stage-map,body.stage-galaxy{overflow:hidden}body.stage-galaxy #gtag{position:fixed;right:16px;bottom:10px;z-index:30;margin:0;max-width:46vw;text-align:right;font-size:12px;color:#9a98b4}
 .tag{font-size:.8rem;color:var(--muted)}.tag b{color:var(--fg)}
 #panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:1rem}
 .key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin:.4rem 0}.key i{display:inline-block;width:1.4rem;height:.25rem;vertical-align:middle;margin-right:.35rem;border-radius:2px}
@@ -63,7 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <h2 id="delivery">2. One delivery</h2>
 <div class="bar"><label for="pick">Delivery</label> <select id="pick"></select> <button type="button" id="play">Play</button> <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the delivery"></div>
 <p class="small" id="dtitle"></p>
-<div class="key"><span><i style="background:#d81ebf"></i>magenta: an agent at work (commits, agent to repository; thicker: more)</span><span><i style="background:#4b7caa"></i>teal: a repository (a boundary), or Dinis (a person)</span><span><i style="background:#5ff0c4"></i>mint: a hand-over on the Factory board, a signed decision, a phase step</span><span><i style="background:#7fb2e0"></i>blue-grey: two agents wrote the same file</span><span><i style="background:#ff5c8a"></i>coral: a commit whose signature does not verify</span><span><i style="background:#5ff0c4"></i>tall mint mark: the sign-off</span><span>timeline: ○ teal ring a decision in Dinis's words, ● mint an agent's decision</span></div>
+<div class="key"><span><i style="background:#d81ebf"></i>magenta: an agent at work (commits, agent to repository; thicker: more)</span><span><i style="background:#4b7caa"></i>teal: a repository (a boundary), or Dinis (a person)</span><span><i style="background:#5ff0c4"></i>mint: a hand-over on the Factory board, a signed decision, a phase step</span><span><i style="background:#7fb2e0"></i>blue-grey: two agents wrote the same file</span><span><i style="background:#ff5c8a"></i>coral: a commit whose signature does not verify</span><span><i style="background:#5ff0c4"></i>tall mint mark: Dinis's choice of the version (RC4 for F-0021)</span><span>timeline: ○ teal ring a decision in Dinis's words, ● mint an agent's decision</span></div>
 <div class="split">
 <canvas id="map" aria-describedby="maptext"></canvas>
 <aside id="panel" aria-live="polite"></aside>

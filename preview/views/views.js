@@ -40,7 +40,7 @@
   function galaxy () {
     if (!window.Gravity) { $('galaxy').textContent = 'Gravity did not load.'; return }
     const acc = {}; for (const a of D.agents) acc[a.account] = (acc[a.account] || 0) + 1
-    const palette = ['#43D9C6', '#FF7FB0', '#FFD23F', '#A877FF', '#4F7BFF', '#2ED48C', '#FF8A3D', '#B8C4DE', '#F2B544', '#7EE2D6']
+    const palette = ['#4b7caa', '#7fb2e0', '#5d8fbf', '#3f6d99', '#8fc0ea', '#6a9cc9', '#4f82b3', '#9ccbf0', '#5a88b6', '#76a8d6'] // teal: accounts are boundaries (F-0021 grammar)
     const accounts = Object.keys(acc).sort((a, b) => acc[b] - acc[a])
     const centres = accounts.map((a, i) => ({ id: 'acct:' + a, label: a + ' (' + acc[a] + ')', color: palette[i % palette.length] }))
     const nodes = D.agents.map((a) => ({ id: a.id, centre: 'acct:' + a.account, label: a.role || short(a.id), ok: a.sig === a.n, last: a.last }))
@@ -60,6 +60,8 @@
     // the library's Ask box has no back end here: hide it
     const hideAsk = () => { const r = $('galaxy').shadowRoot; if (!r) return; r.querySelectorAll('input[placeholder], textarea').forEach((i) => { const b = i.parentElement; if (b) b.style.display = 'none' }) }
     setTimeout(hideAsk, 300); setTimeout(hideAsk, 2000)
+    // stage still for the Factory home: no app interface, only a small legend (the creative director, 12:34 UTC)
+    if (document.body.classList.contains('stage-galaxy')) { const put = () => { const r = $('galaxy').shadowRoot; if (!r || r.getElementById('stage-css')) return; const st = document.createElement('style'); st.id = 'stage-css'; st.textContent = '#subbar,#zbar,#years,.kstrip{display:none!important}#legend{transform:scale(.8);transform-origin:bottom left}'; r.appendChild(st) }; put(); setTimeout(put, 300); setTimeout(put, 2000) }
   }
 
   // ---------- level 2: one delivery ----------
@@ -82,7 +84,7 @@
   function lab (a) { const r = (cur.agents[a] || {}).role || short(a); const i = r.indexOf('.'); return i > 0 ? r.slice(i + 1) : r }
   function grp (a) { const r = (cur.agents[a] || {}).role || short(a); return r.split('.')[0] }
   function place (W, H) {
-    const fs = Math.max(12, Math.round(W / 90)), top = Math.max(50, fs * 3.4), bot = H - Math.max(80, fs * 5.2), n = L.team.length, m = L.rl.length
+    const fs = Math.max(12, Math.round(W / 90)), top = Math.max(64, fs * 4.6), bot = H - Math.max(80, fs * 5.2), n = L.team.length, m = L.rl.length
     L.team.forEach((a, i) => { L.A[a] = { x: W * 0.27, y: top + (bot - top) * (n === 1 ? 0.5 : i / (n - 1)) } })
     L.rl.forEach((r, i) => { L.R[r] = { x: W * 0.68, y: top + (bot - top) * (m === 1 ? 0.5 : i / (m - 1)) } })
   }
@@ -135,11 +137,11 @@
     x.strokeStyle = line; x.lineWidth = 2; x.beginPath(); x.moveTo(tx0, ty); x.lineTo(tx1, ty); x.stroke()
     for (const s of cur.steps) { const sx = X(s.t); if (sx < tx0 || sx > tx1) continue; x.fillStyle = s.kind === 'feedback' ? C.teal : mint; x.fillRect(sx - 1.5, ty - 12, 3, 12) }
     for (const d of cur.decisions) { const sx = X(d.t); x.strokeStyle = C.tealhi; x.fillStyle = mint; x.lineWidth = 2; x.beginPath(); x.arc(sx, ty + 10, 4, 0, 7); d.decided_by === 'Dinis Cruz' ? x.stroke() : x.fill() }
-    if (cur.signoff) { const sx = X(cur.signoff.t); x.fillStyle = mint; x.fillRect(sx - 2, ty - 26, 4, 30); x.font = '600 ' + (fs - 1) + 'px Inter, system-ui, sans-serif'; x.textAlign = sx > W * 0.7 ? 'right' : 'left'; x.fillText('Sign-off: ' + cur.signoff.what.replace(/^Dinis names /, '') + ', ' + fmt(cur.signoff.t), sx + (sx > W * 0.7 ? -8 : 8), ty - 20) }
+    if (cur.signoff) { const sx = X(cur.signoff.t); x.fillStyle = mint; x.fillRect(sx - 2, ty - 26, 4, 30); x.font = '600 ' + (fs - 1) + 'px Inter, system-ui, sans-serif'; x.textAlign = sx > W * 0.7 ? 'right' : 'left'; x.fillText(cur.signoff.label || cur.signoff.what, sx + (sx > W * 0.7 ? -8 : 8), ty - 20) }
     const hx = tx0 + (tx1 - tx0) * t; x.strokeStyle = fg; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, ty - 18); x.lineTo(hx, ty + 16); x.stroke()
     x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'left'; x.fillText(fmt(cur.from), tx0, ty + 24); x.textAlign = 'right'; x.fillText(fmt(cur.to), tx1, ty + 24)
-    x.fillStyle = fg; x.textAlign = 'left'; x.font = '700 ' + fb + 'px Inter, system-ui, sans-serif'; x.fillText(cur.id + '  ' + shown + ' of ' + cur.commits.length + ' commits  ' + fmt(new Date(now).toISOString()), 16, fb)
-    x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'right'; x.fillText('Source: public git, ' + ((D.made_from.sources || []).length) + ' repositories, read ' + fmt(D.made_from.generated_at) + '. Real times; nothing staged.', W - 16, fb)
+    x.fillStyle = fg; x.textAlign = 'left'; x.font = '700 ' + fb + 'px Inter, system-ui, sans-serif'; const inS = cur.commits.filter((k) => k[6] && ms(k[0]) <= now).length; x.fillText(cur.id + ' team while it ran: ' + shown + ' commits (' + inS + ' on ' + cur.id + ' files), ' + fmt(new Date(now).toISOString()), 16, fb)
+    x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'left'; x.fillText('Source: public git, ' + ((D.made_from.sources || []).length) + ' repositories, read ' + fmt(D.made_from.generated_at) + '; signatures verified against published keys. Real times; nothing staged.', 16, fb * 2.1)
     $('maptext').textContent = cur.id + ' at ' + fmt(new Date(now).toISOString()) + ': ' + shown + ' commits by ' + Object.keys(cnt).length + ' agents into ' + new Set(Object.keys(w).map((k) => k.split('|')[1])).size + ' repositories.'
   }
   window.seek = (t) => { t = Math.max(0, Math.min(1, t)); const s = $('scrub'); if (s) s.value = Math.round(t * 1000); drawMap(t) }
@@ -166,14 +168,15 @@
   function tables () {
     $('dtitle').textContent = cur.id + ': ' + cur.team.length + ' agents, ' + fmt(cur.from) + ' to ' + fmt(cur.to)
     const ag = Object.entries(cur.agents).sort((a, b) => Object.keys(b[1].repos).length - Object.keys(a[1].repos).length || b[1].n - a[1].n)
-    table($('blast'), ['Agent', 'Commits (in scope)', 'Repositories', 'Folders', 'File changes', 'Files shared with team', 'Cross-account writes', D.verified ? 'Signature verified' : 'With signature header'],
-      ag.map(([id, a]) => [el('button', { type: 'button', class: 'link', onclick: () => { select(id); cv().scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, short(id)), a.n + ' (' + a.n_scope + ')', Object.keys(a.repos).length + ': ' + Object.keys(a.repos).join(', '), Object.keys(a.tops).length, a.files, a.n_shared, a.cross_account_paths, D.verified ? a.verified + ' of ' + a.n : Math.round(100 * a.sig / (a.n || 1)) + '%']))
+    table($('blast'), ['Agent', 'Commits (in scope)', 'Repositories', 'Folders', 'File changes', 'Files shared with team', 'Other agents in the same folders within 24 h', 'Cross-account writes', D.verified ? 'Signature verified' : 'With signature header'],
+      ag.map(([id, a]) => [el('button', { type: 'button', class: 'link', onclick: () => { select(id); cv().scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, short(id)), a.n + ' (' + a.n_scope + ')', Object.keys(a.repos).length + ': ' + Object.keys(a.repos).join(', '), Object.keys(a.tops).length, a.files, a.n_shared, a.near_24h ? a.near_24h.length + (a.near_24h.length ? ': ' + a.near_24h.map(short).join(', ') : '') : 'n/a', a.cross_account_paths, D.verified ? a.verified + ' of ' + a.n : Math.round(100 * a.sig / (a.n || 1)) + '%']))
     table($('comms'), ['Between', 'Signal', 'Count'], [
       ...cur.handovers.map((h) => [short(h.from) + ' to ' + short(h.to), 'Factory hand-over, phase ' + h.phase + ' (' + fmt(h.t) + ')', 1]),
       ...cur.cowrites.slice(0, 25).map((c) => [short(c.a) + ' and ' + short(c.b), 'wrote the same files', c.files]),
-      ...cur.mentions.map((m) => [short(m.from) + ' to ' + short(m.to), 'named in a dated now.md line', m.count])])
-    table($('decisions'), ['When', 'Decided by', 'Recorded by', 'Checked by', 'Kind', 'Status', 'Record'],
-      cur.decisions.map((d) => [fmt(d.t), d.decided_by === 'Dinis Cruz' ? 'Dinis Cruz' : short(d.decided_by) + (d.on_dinis_behalf ? ' (on his behalf)' : ''), short(d.recorded_by), d.checked_by ? short(d.checked_by) : 'none recorded', d.kind || '', d.status || '', el('a', { href: 'https://github.com/' + d.repo + '/commit/' + d.ref }, d.ref)]))
+      ...cur.mentions.map((m) => [short(m.from) + ' to ' + short(m.to), 'named in a dated now.md line', m.count]),
+      ...(cur.comms_ext || []).map((c) => [short(c.from) + ' to ' + short(c.to), (c.kind === 'letter' ? 'letter between accounts (maestro outbox)' : c.kind === 'feedback' ? 'feedback on the Factory board' : 'board: ' + c.kind) + ' (' + fmt(c.t) + ')', 1])])
+    table($('decisions'), ['When', 'Asked by', 'Decided by', 'Recorded by', 'Checked by', 'Kind', 'Status', 'Record'],
+      cur.decisions.map((d) => [fmt(d.t), d.requested_by ? short(d.requested_by) : 'not recorded', d.decided_by === 'Dinis Cruz' ? 'Dinis Cruz' : short(d.decided_by) + (d.on_dinis_behalf ? ' (on his behalf)' : ''), short(d.recorded_by), d.checked_by ? short(d.checked_by) : 'none recorded', d.kind || '', d.status || '', el('a', { href: 'https://github.com/' + d.repo + '/commit/' + d.ref }, d.ref)]))
     table($('steps'), ['When', 'Step', 'By'], cur.steps.map((s) => [fmt(s.t), s.kind === 'phase' ? 'phase ' + s.phase : s.kind === 'request-state' ? 'state: ' + s.state : 'feedback', short(s.by) || 'not recorded']))
     findings()
   }
@@ -187,14 +190,14 @@
       F.push(ok + ' of ' + tot + ' commits verify against a key published for the agent named in the commit (the Factory\'s team/keys.json, or the repository\'s own key files, any version)' + (bad.length ? '; not verified: ' + bad.join(', ') + '.' : '.') + ' This check is simpler than each repository\'s CI: a key published later than a commit can verify it here.') }
     else { const uns = ag.filter(([, a]) => a.sig < a.n).map(([id, a]) => short(id) + ' (' + (a.n - a.sig) + ')')
       F.push(uns.length ? 'Commits without a signature header: ' + uns.join(', ') + '.' : 'Every commit by this team carries a signature header (the header only; each repository\'s CI verifies the signer).') }
-    if (cur.signoff) F.push('Sign-off: ' + cur.signoff.what + ', recorded by ' + short(cur.signoff.recorded_by) + ' (' + cur.signoff.ref + ', ' + fmt(cur.signoff.t) + '; ' + cur.signoff.note + ').')
+    if (cur.signoff) F.push(cur.signoff.what + ', recorded by ' + short(cur.signoff.recorded_by) + ' (' + cur.signoff.ref + ', ' + fmt(cur.signoff.t) + '; ' + cur.signoff.note + ').')
     const wide = ag.filter(([, a]) => Object.keys(a.repos).length >= 3).map(([id, a]) => short(id) + ' (' + Object.keys(a.repos).length + ')')
     if (wide.length) F.push('Widest blast radius (three or more repositories while the delivery ran): ' + wide.join(', ') + '.')
     const cross = ag.filter(([, a]) => a.cross_account_paths > 0).map(([id, a]) => short(id) + ' (' + a.cross_account_paths + ')')
     F.push(cross.length ? 'Writes into another account\'s area: ' + cross.join(', ') + '.' : 'No agent wrote into another cl-account\'s area under site/factory/.')
     const dn = cur.decisions.filter((d) => d.decided_by === 'Dinis Cruz').length
     F.push(cur.decisions.length + ' decision records were made across the Factory while ' + cur.id + ' ran: ' + dn + ' in Dinis Cruz\'s own words, ' + (cur.decisions.length - dn) + ' by an agent (' + cur.decisions.filter((d) => d.on_dinis_behalf).length + ' on his behalf); ' + cur.decisions.filter((d) => d.checked_by).length + ' name a checker.')
-    F.push('Communications gap: agents message each other through their sessions, and those messages are not in git. What git shows is hand-overs on the board (' + cur.handovers.length + '), shared files (' + cur.cowrites.length + ' pairs) and now.md lines naming another agent (' + cur.mentions.length + '). For the licence to operate, each message sent could also be logged as one dated line in the sender\'s now.md or an outbox file, so the record is complete.')
+    F.push('Communications gap: agents message each other through their sessions, and those messages are not in git. What git shows is hand-overs on the board (' + cur.handovers.length + '), letters between accounts (' + (cur.comms_ext || []).filter((c) => c.kind === 'letter').length + '), shared files (' + cur.cowrites.length + ' pairs) and now.md lines naming another agent (' + cur.mentions.length + '). For the licence to operate, each message sent could also be logged as one dated line in the sender\'s now.md or an outbox file, so the record is complete.')
     const ul = el('ul'); F.forEach((f) => ul.append(el('li', {}, f))); $('findings').textContent = ''; $('findings').append(ul)
   }
 

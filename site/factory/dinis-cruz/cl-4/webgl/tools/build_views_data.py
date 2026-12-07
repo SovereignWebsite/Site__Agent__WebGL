@@ -61,11 +61,28 @@ def deliveries_of(paths):
     return out
 
 # Sign-offs as recorded (one line each, with the record): shown as a marker on the delivery's timeline.
-SIGNOFF = {"F-0021": {"t": "2026-12-07T12:27:07Z", "what": "Dinis names RC4 as the signed version",
+SIGNOFF = {"F-0021": {"t": "2026-12-07T12:26:59Z", "what": "RC4 chosen by Dinis", "label": "RC4 chosen by Dinis, ~12:26 UTC",
                       "recorded_by": "cl-4.services.conductor@dinis", "repo": "SovereignWebsite/Site__Agent__Conductor", "ref": "ced3acf",
-                      "note": "time of the commit that records it; the record's text says Dinis typed it about 12:55 UTC"}}
+                      "note": "typed before 12:26:59 UTC by the server clock (time corrected in 6f5733c); his choice of version, not yet the recorded sign-off: the board records phase 6 once RC4 is pinned, rebuilt and verified in the vault"}}
 
-def main(src, dst, verify=None):
+def merge_research(dels, R):
+    """The researcher's per-delivery file (AgileCell__Studio__Workshop productions/black-hat/research/data/<f>-management.json,
+    made by research/tools/management-views.py): its communications, board steps, decisions and per-commit blast radius
+    replace this script's own for that delivery; commits, agents and verification stay as computed here."""
+    f = R.get("delivery"); v = dels.get(f)
+    if not v: return
+    v["research"] = {"made_by": R.get("made_by"), "sources": R.get("sources"), "window": R.get("window")}
+    v["comms_ext"] = [{"t": c["t"], "from": c.get("from"), "to": c.get("to"), "kind": c.get("kind"), "repo": c.get("repo"), "ref": c.get("ref")} for c in R.get("comms", [])]
+    v["steps"] = [{"t": b["t"], "kind": {"state": "request-state"}.get(b["kind"], b["kind"]), "by": b.get("by"), "phase": b.get("phase"), "state": b.get("state")} for b in R.get("board", [])]
+    v["decisions"] = [{"t": d["t"], "requested_by": d.get("requested_by"), "decided_by": d.get("decided_by"), "recorded_by": d.get("recorded_by"),
+                       "on_dinis_behalf": d.get("on_dinis_behalf"), "checked_by": d.get("checked_by"), "kind": d.get("kind"), "status": d.get("status"),
+                       "repo": d.get("repo"), "ref": d.get("ref")} for d in R.get("decisions", [])]
+    near = collections.defaultdict(set)
+    for b in R.get("blast", []):
+        for o in b.get("agents_also_in_dirs_24h", []): near[b["agent"]].add(o)
+    for a, x in v["agents"].items(): x["near_24h"] = sorted(near.get(a, ()))
+
+def main(src, dst, verify=None, research=None):
     T = json.load(open(src))
     V = json.load(open(verify))["commits"] if verify else {}
     VC = {"verified": 2, "unverified": 1, "none": 0}
@@ -159,6 +176,8 @@ def main(src, dst, verify=None):
                    "mentions": [{"from": a, "to": b, "count": n} for (a, b), n in ment.most_common()],
                    "cowrites": [{"a": a, "b": b, "files": n} for (a, b), n in co.most_common(60)],
                    "handovers": hand, "steps": sorted(steps, key=lambda s: s["t"]), "decisions": decs}
+    for rp in (research or "").split(","):
+        if rp: merge_research(dels, json.load(open(rp)))
     for f, v in dels.items():
         a = v["agents"]
         for x in a: a[x]["verified"] = sum(1 for c in v["commits"] if c[1] == x and c[5] == 2)
@@ -170,4 +189,4 @@ def main(src, dst, verify=None):
     print(dst, {k: v for k, v in out["counts"].items()}, "deliveries:", {k: len(v["team"]) for k, v in dels.items()})
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

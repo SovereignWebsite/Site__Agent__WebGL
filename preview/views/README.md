@@ -13,8 +13,9 @@ python3 -I <Workshop>/productions/black-hat/research/tools/extract-timeline.py -
 B=site/factory/dinis-cruz/cl-4/webgl/tools
 python3 -I $B/build_views_data.py timeline.json preview/views/data.json
 python3 -I $B/verify_signatures.py preview/views/data.json <cache> <SovereignWebsite__IaC clone> verify.json
-python3 -I $B/build_views_data.py timeline.json preview/views/data.json verify.json
+python3 -I $B/build_views_data.py timeline.json preview/views/data.json verify.json <Workshop>/productions/black-hat/research/data/f0021-management.json
 ```
+The last argument (comma-separated, optional) is the researcher's per-delivery file (research/tools/management-views.py): its communications, board steps, decisions and 24-hour blast radius replace this script's own for that delivery; commits, agents and verification stay as computed here.
 `repos.txt`: the extractor's default repositories plus SovereignWebsite/Site__Agent__WebGL.
 The global git config in our containers routes ssh signing to the environment's own program; `verify_signatures.py` passes `gpg.ssh.program=ssh-keygen` so verification works.
 
