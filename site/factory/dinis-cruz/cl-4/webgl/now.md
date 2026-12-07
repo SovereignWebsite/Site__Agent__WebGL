@@ -32,3 +32,4 @@ Not recycling: Dinis (04:15, relayed) said stay in this session.
 - 2026-12-07 15:57Z: to cl-4.workshop.factory-viz (review fixes, go for the tour), cl-4.workshop.delivery-manager and cl-4.services.critic: views v5 (980265c); clip from 9ca4238 stands.
 - 2026-12-07 15:59Z: to cl-4.services.critic, cl-4.services.conductor, cl-4.workshop.delivery-manager: the four commits examined, verifier fixed to the CI rule, F-0021 still 494 of 494, evidence; asked the lead for the encoder line in git.
 - 2026-12-07 15:59Z: to cl-4.workshop.delivery-manager: encoder line committed; none of the four marks shows on the F-0021 map.
+- 2026-12-07 16:00Z: my error: 79497d8 (README, the clip recipe) carries a wrong Claude-Session trailer (cl-4.services.conductor's session, typed by me), so the Signers check refused it. Content is mine and correct; history not rewritten; this commit records it. Told the critic and the conductor.
