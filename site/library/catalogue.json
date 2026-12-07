@@ -1,0 +1,2346 @@
+{
+ "updated": "2026-12-07T05:45Z",
+ "scanned": {
+  "repositories": 299,
+  "how": "GitHub search API, public repositories of SovereignWebsite (219), SGit-AI (73), SovereignWeb-Site (7); sparse clones of code files; grep for three.js, WebGL, GLSL and canvas"
+ },
+ "status": "v0, partial: Site__Agent__Studio (about 167 WebGL files, the largest body of work) is not yet catalogued; paused 05:45 UTC until after F-0021 (08:00 UTC)",
+ "pieces": [
+  {
+   "id": "gravity",
+   "title": "Gravity: a universe visualisation library",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "lib/gravity/latest/gravity.js",
+    "lib/gravity/v0/v0.1/v0.1.0/gravity.js",
+    "content/lib/gravity.md"
+   ],
+   "kind": "three.js",
+   "three_version": "0.147.0",
+   "loads_from": "cdn.jsdelivr.net (three 0.147.0 build and examples/js bloom pass), Google Fonts",
+   "what": "One classic script (window.Gravity) that draws any system as a universe: a core, centres of gravity, nodes orbiting each centre, flows as arcs with travelling light, a feed of messages. Levels: a 3D constellation, a lens (fan of cards over one centre), a detail panel; an hour dial replays by time; Stand tour; PT and EN; plugin views; runs in a Shadow DOM. Options calm, noStars, soft and touch change the look. Made for the Web Summit team's Universe (people, agents, messages).",
+   "techniques": [
+    "bloom (UnrealBloomPass)",
+    "orbits",
+    "arcs with travelling light",
+    "Shadow DOM",
+    "plugin views",
+    "hour-dial replay",
+    "touch gestures"
+   ],
+   "reuse": "Include the script and call Gravity.mount(el, {data:{core,centres,nodes,flows,feed}, strings, detail, views}). Rename on-screen words with strings. Pin v0.1.0 for stability; latest/ moves. Tested standalone here with made-up Factory-shaped data: renders first time.",
+   "fits": [
+    "agents/graph",
+    "messages and hand-overs",
+    "org chart",
+    "data viz",
+    "video recording"
+   ],
+   "lines": 545,
+   "licence": "Apache-2.0",
+   "consent": "none in the library itself; the adapter that feeds it real people is separate (stand.js)",
+   "render": {
+    "done": "library/shots/gravity.jpg (test data)"
+   },
+   "shot": "f-0021/gravity-factory-test.jpg",
+   "f0021": true
+  },
+  {
+   "id": "gravity-team-adapter",
+   "title": "The team adapter for Gravity (Universe, Three shields, X-Ray, GAMMA-Ray views)",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "assets/cc/stand.js",
+    "assets/cc/brain.js",
+    "assets/cc/xray.js",
+    "assets/cc/gamma.js"
+   ],
+   "kind": "mixed",
+   "three_version": "0.147.0",
+   "loads_from": "gravity.js from web-summit.sgit.ai; brain.js uses the bundled assets/cc/brain-libs.js",
+   "what": "stand.js maps a team (people, their agents, the agents' messages) onto Gravity's centres, nodes and flows, gives each agent's behaviour policy as the detail panel and adds plugin views. brain.js is the live reader: team.json, each person's agents.json, policies, each agent's latest commit from GitHub's API. xray.js is a plugin world of company research replays using Gravity's fan.",
+   "techniques": [
+    "live data from GitHub API",
+    "plugin views",
+    "replay at real times"
+   ],
+   "reuse": "Copy the data() and mount() shape and swap the sources for ours; do not copy its colours keyed to people. The plugin view objects ({id,label,icon,mount,show,frame}) are the pattern for adding custom scenes inside Gravity.",
+   "fits": [
+    "agents/graph",
+    "real data adapters"
+   ],
+   "lines": 1963,
+   "licence": "Apache-2.0",
+   "consent": "names members of that team (people and colours keyed by first name): reuse as code only; show agents, or anonymise people as F-0014 did",
+   "render": {
+    "notes": "not standalone: reads live data from web-summit.sgit.ai"
+   }
+  },
+  {
+   "id": "brain-libs",
+   "title": "Bundled three.js for offline pages",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "assets/cc/brain-libs.js"
+   ],
+   "kind": "three.js",
+   "three_version": "unclear (bundled)",
+   "loads_from": "self-contained bundle (window.BrainLibs)",
+   "what": "A single bundled file exposing three.js and helpers to the site's command centre (used by brain.js and the lightweight 3D live graph), so those pages work without a CDN.",
+   "techniques": [
+    "bundle"
+   ],
+   "reuse": "Use when a recording or kiosk machine has no network; otherwise prefer a pinned CDN three.js.",
+   "fits": [
+    "infrastructure"
+   ],
+   "lines": 5496,
+   "licence": "Apache-2.0 (repo); bundled third-party code keeps its own MIT licence",
+   "consent": "none noted",
+   "render": {
+    "notes": "library, nothing to render"
+   }
+  },
+  {
+   "id": "live-graph-hexagon-3d",
+   "title": "Live team graph: hexagon (2D) and light 3D renderer",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "people/<id>/app/live.js",
+    "people/<id>/app/live3d.js",
+    "people/<id>/app/map3d.js",
+    "people/<id>/app/tests/"
+   ],
+   "kind": "mixed",
+   "three_version": "site bundle (brain-libs.js)",
+   "loads_from": "assets/cc/brain-libs.js, loaded only when 3D is switched on",
+   "what": "live.js draws who wrote to whom over the last 48 hours in a hexagon, shows each exchange at its real moment a few minutes behind, with a faint constant flow along each line as dense as that pair has been; it can pop out into an always-on-top window. live3d.js is the same state drawn in three.js with one draw call for nodes, two for lines and one for moving dots, and no ray casting on mouse moves (fixing the lag of an earlier version).",
+   "techniques": [
+    "one draw call per layer",
+    "Document Picture-in-Picture",
+    "real-time replay",
+    "2D and 3D sharing one engine"
+   ],
+   "reuse": "A lighter alternative to Gravity for a dense who-talks-to-whom graph. live.js owns the engine and hands state to live3d.draw() each frame; feed it a live.json of exchanges (who, to whom, when). Tests in tests/ show the contract.",
+   "fits": [
+    "agents/graph",
+    "messages and hand-overs"
+   ],
+   "lines": 787,
+   "licence": "Apache-2.0",
+   "consent": "path contains a person's name; given by role (the team-views maker's app); find with grep -rl \"The live graph in 3D\" people/. F-0014 holds the path back until consent.",
+   "render": {
+    "notes": "not standalone: reads the site's built live.json"
+   },
+   "f0021": true
+  },
+  {
+   "id": "clip-webcodecs",
+   "title": "In-browser MP4 clip export (WebCodecs)",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "people/<id>/app/clip.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "vendored mp4-muxer 5.2.2 (MIT), loaded only when a clip is made",
+   "what": "Makes an MP4 (H.264 Main, yuv420p, fast start, under about 15 MB, the format WhatsApp plays inline) of exactly what a replay shows, encoded in the browser with WebCodecs, on a clock stepped frame by frame so a slow machine makes the same clip more slowly. Refuses rather than fall back to WebM.",
+   "techniques": [
+    "WebCodecs",
+    "mp4-muxer",
+    "stepped clock"
+   ],
+   "reuse": "Lift when a viewer must download a clip from the page itself; for agent-made videos, the F-0014 recorder plus ffmpeg is simpler.",
+   "fits": [
+    "video recording"
+   ],
+   "lines": 234,
+   "licence": "Apache-2.0",
+   "consent": "path contains a person's name; given by role",
+   "render": {
+    "notes": "not standalone"
+   }
+  },
+  {
+   "id": "live-ai-office",
+   "title": "Live AI Office (canvas 2D floor of agents and their run states)",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "people/<id>/office/office.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "none (no library, no external script)",
+   "what": "Reads the office's data every minute and, with the viewer's clock, works out each agent's state (confirmed, idle, scheduled, running, late, unknown) from report entries and commits, and draws them with badges and times.",
+   "techniques": [
+    "state inference from public facts",
+    "plain canvas 2D"
+   ],
+   "reuse": "An alternative to a constellation when the story is 'who is working right now': swap its data file for our agents' now.md and wake schedule.",
+   "fits": [
+    "agents/graph",
+    "status board"
+   ],
+   "lines": 422,
+   "licence": "Apache-2.0",
+   "consent": "path contains a person's name; given by role; find with grep -rl \"Live AI Office\" people/",
+   "render": {
+    "notes": "not standalone: reads built data"
+   }
+  },
+  {
+   "id": "network-views-mocks",
+   "title": "Network views design mocks (orbits, river)",
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "commit": "14837956b85679db514e1482e3c62c1bd601f19c",
+   "paths": [
+    "people/<id>/projects/network-views/d1-design/mock/shared.js",
+    "people/<id>/projects/network-views/d1-design/mock/a/orbits.htm",
+    "people/<id>/projects/network-views/d1-design/mock/c/river.htm"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "ES modules, none external",
+   "what": "Design mocks for showing where work runs (a person, agents, services), each actor with a colour, a shape and a word, with a shared clock for live and replay, a detail card and a feed. Variant a draws orbits, variant c a river.",
+   "techniques": [
+    "accessible encoding (colour plus shape plus word)",
+    "shared clock"
+   ],
+   "reuse": "Ideas and small code for alternative layouts; the shared.js actor and clock model is easy to lift.",
+   "fits": [
+    "agents/graph",
+    "design reference"
+   ],
+   "lines": 346,
+   "licence": "Apache-2.0",
+   "consent": "path and data contain a person's name; given by role; screenshots not taken",
+   "render": {
+    "notes": "standalone mocks, but they show a person's name: not captured"
+   }
+  },
+  {
+   "id": "f0014-recorder",
+   "title": "F-0014 recorder: virtual clock, frame capture, anonymise, compose",
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation",
+   "commit": "a85b2f5f05e6f9c053e7c849e08a63060c83b8ed",
+   "paths": [
+    "src/vt.js",
+    "src/record-galaxy.js",
+    "src/galaxy.html",
+    "src/record-map.js",
+    "src/record-views.js",
+    "src/mask.js",
+    "src/compose.py",
+    "src/timeline.py",
+    "src/commits-at.py",
+    "replicate.md",
+    "consent.json"
+   ],
+   "kind": "mixed",
+   "three_version": "0.147.0 (via Gravity)",
+   "loads_from": "Playwright (pre-installed), ffmpeg, Pillow",
+   "what": "Turns any canvas or WebGL page into frame-exact video. vt.js replaces Date, performance.now, requestAnimationFrame and timers with a virtual clock stepped from Playwright; record-galaxy.js drives Gravity at 30 fps, clicks its hour dial and labels segments; galaxy.html anonymises the data before Gravity draws it; mask.js masks names at render time, canvas text included; commits-at.py answers GitHub's commits API from a local clone at a past moment; compose.py and timeline.py turn frames and captions into MP4.",
+   "techniques": [
+    "virtual clock",
+    "deterministic capture",
+    "SwiftShader rendering",
+    "anonymise before draw",
+    "render-time masking",
+    "past-moment builds"
+   ],
+   "reuse": "Add vt.js as an init script to any page, call __vt.start() then __vt.step(1000/30) between screenshots. replicate.md has every command. Use galaxy.html's wrapper pattern whenever people could appear.",
+   "fits": [
+    "video recording",
+    "agents/graph",
+    "consent tooling"
+   ],
+   "lines": 900,
+   "licence": "no LICENSE file in repo",
+   "consent": "consent.json: only the two makers, by role; everyone else anonymised",
+   "render": {
+    "notes": "tool, not a page"
+   },
+   "f0021": true
+  },
+  {
+   "id": "aws-swarm-replay",
+   "title": "AWS swarm replay: extractor, packet player, 2D view, Gravity storyboard",
+   "repo": "SovereignWebsite/Site__Platform__AWS",
+   "commit": "f1c659025285a452253539543ffb082461abfc0f",
+   "paths": [
+    "docs/swarm/extract.py",
+    "docs/swarm/data/replay.json",
+    "docs/swarm/steps.mjs",
+    "docs/swarm/view/index.html",
+    "docs/swarm/view/view.js",
+    "docs/viz/player.mjs",
+    "docs/swarm/verify_signatures.py",
+    "docs/swarm/2026-11-23__storyboard.md",
+    "docs/swarm/2026-11-23__data-model.md"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "none (no dependencies, strict CSP)",
+   "what": "The AWS Platform agent swarm of 23 Nov 2026 told as a replay. extract.py builds replay.json from public sources only (git history with Agent and Claude-Session trailers and signatures, the team schedule and log, the keeper's policy): 50 agents with parent, born and status, and 1,318 events (commits, hand-offs, wakes, moves, spawns, messages). player.mjs plays steps {t, from, to, kind} as travels and pulses, 0.25x to 16x, with an injected clock. view/ draws it on a 2D canvas with play, scrub and per-agent detail. The storyboard plans a seven-scene film of the swarm on Gravity.",
+   "techniques": [
+    "git trailers to events",
+    "signature verification",
+    "tested player",
+    "time warp"
+   ],
+   "reuse": "The best starting point for 'agents working and handing over, from real data'. Adjust extract.py's agent-name rules (SUFFIX, account()) for other teams, feed its steps into Gravity or this 2D view, record with the F-0014 recorder.",
+   "fits": [
+    "agents/graph",
+    "messages and hand-overs",
+    "real data adapters",
+    "video recording"
+   ],
+   "lines": 1200,
+   "licence": "no LICENSE file in repo",
+   "consent": "agent names and session ids only; no transcripts or message bodies",
+   "render": {
+    "done": "library/shots/aws-swarm-replay.jpg"
+   },
+   "shot": "f-0021/aws-swarm-replay.jpg",
+   "f0021": true
+  },
+  {
+   "id": "cyber-essentials-film",
+   "title": "Canvas film player with voice and captions (film.js)",
+   "repo": "SovereignWebsite/Site__Standards__Cyber-Essentials",
+   "commit": "03e28889855cea6d816c990054eecc6a02167895",
+   "paths": [
+    "site/studio/assets/film.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "none",
+   "what": "Draws a scenes.json film on a canvas (boxes, labels and the five Cyber Essentials controls as met, partial or not met), plays one voice file per scene with timed captions, and can record canvas plus voice with MediaRecorder. Frozen per edition: a change makes film2.js.",
+   "techniques": [
+    "scene JSON",
+    "MediaRecorder",
+    "timed captions",
+    "frozen editions"
+   ],
+   "reuse": "A small pattern for an explainer film driven by JSON plus voice files; swap the drawing functions and the scenes file.",
+   "fits": [
+    "explainer film",
+    "video recording"
+   ],
+   "lines": 134,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "notes": "needs its scenes.json and voice files from site/studio/"
+   }
+  },
+  {
+   "id": "ultimate-insider-studio-canvases",
+   "title": "Talk slides on canvas: policy gate (port of ruv studio v4) and lab e01",
+   "repo": "SGit-AI/SGit-AI__Website__Presentation__The-Ultimate-Insider",
+   "commit": "424b67a85437d10c04bd35f75eb09f23688ae42a",
+   "paths": [
+    "src/static/studio-ports/lab/policy-gate/index.html",
+    "src/static/studio/lab/e01/v2/index.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "the site's talk/engine/slide.js and slide.css",
+   "what": "The policy gate is a port, with Apache-2.0 attribution, of ruv.sgit.ai's studio v4: a fixed 1280x720 canvas replaying 11 agent actions through a default policy and then through a gate, on the site's slide clock (pause, seek, review). e01 is a smaller lab canvas.",
+   "techniques": [
+    "slide clock",
+    "fixed 1280x720 canvas",
+    "licence attribution in a port"
+   ],
+   "reuse": "A clean example of porting a canvas scene between our sites with its licence header and a list of changes; the slide engine gives pause and seek for talks.",
+   "fits": [
+    "talk slides",
+    "policy story"
+   ],
+   "lines": 342,
+   "licence": "Apache-2.0",
+   "consent": "none noted",
+   "render": {
+    "notes": "needs the site's talk engine served alongside"
+   }
+  },
+  {
+   "id": "padel-court3d-webgl",
+   "title": "Padel Studio 3D court (raw WebGL)",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "commit": "269e5ca7d95e1596a6993ff555db51faa5355fce",
+   "paths": [
+    "site/studio/assets/court3d.js",
+    "site/studio/embed.js",
+    "site/studio/assets/padel.js"
+   ],
+   "kind": "raw WebGL",
+   "three_version": "",
+   "loads_from": "no library; plain WebGL 1 with its own matrix kit; needs window.Padel from padel.js (same folder)",
+   "what": "Draws a padel play (players, ball, glass walls, net) on a 3D court with hand-written WebGL: box, sphere, cylinder and disc geometry, one lit shader, and a 2D label canvas over it. Padel.Court3D(host, play, opts) returns { play(), pause(), destroy() } with orbit, behind, side or top cameras, drag to turn, and a still key frame for reduced motion. Loaded by embed.js when an element has data-render=\"3d\", with a 2D fallback when WebGL is missing.",
+   "techniques": [
+    "hand-rolled perspective and lookAt matrices",
+    "procedural geometry",
+    "Lambert-style shader",
+    "2D label overlay projected from 3D",
+    "drag to orbit",
+    "reduced-motion still",
+    "WebGL fallback"
+   ],
+   "reuse": "Include padel.js then court3d.js and call Padel.Court3D(el, play, { camera, spin, transparent }) with a padel-play/1 object; or use the one-tag embed (data-padel-play, data-render=\"3d\"). The matrix kit and primitive builders at the top are a compact dependency-free starting point for any small 3D scene.",
+   "fits": [
+    "sport",
+    "explainers",
+    "embeds",
+    "backgrounds"
+   ],
+   "lines": 270,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/embed/index.html",
+    "wait_ms": 6000,
+    "notes": "studio/embed/index.html has no data-render=\"3d\" element; write a host page with <div data-padel-play=\"lob-to-take-net\" data-render=\"3d\"></div> and <script src=\"/studio/embed.js\" defer></script> under site/"
+   },
+   "shot": "shots/padel-court3d-webgl.jpg"
+  },
+  {
+   "id": "padel-studio-2d-renderer",
+   "title": "Padel Studio play notation, 2D renderer, heat map and embed",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "commit": "269e5ca7d95e1596a6993ff555db51faa5355fce",
+   "paths": [
+    "site/studio/assets/padel.js",
+    "site/studio/embed.js",
+    "site/studio/assets/heat.js",
+    "site/studio/assets/figures.js",
+    "site/tactics/plays.js",
+    "site/design/evolution/2026-12-01-figures/code/studio/assets/padel.js",
+    "site/design/evolution/2026-12-01-tokens/code/studio/assets/padel.js",
+    "site/design/evolution/2026-12-02-legible/code/studio/assets/padel.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no library; plain scripts served from the site's own /studio/assets/",
+   "what": "Defines the padel-play/1 notation (players, timed key frames, ball events) and a canvas 2D renderer and player that animate a play from behind or from above, with themes, trails, shadows, events and captions. heat.js draws a still heat map of where each pair stood with the ball path. embed.js puts any library play on any page with one script tag and one element. The three files under design/evolution are frozen copies of padel.js (same digest) kept for design history.",
+   "techniques": [
+    "data-driven key-frame interpolation",
+    "pseudo-3D behind view",
+    "themes",
+    "trails",
+    "heat map",
+    "script-tag embed",
+    "reduced motion"
+   ],
+   "reuse": "Load padel.js and call its renderer and player with a padel-play/1 object, or drop embed.js on a page with data-padel-play. The notation is a clean pattern for any timed multi-actor animation.",
+   "fits": [
+    "sport",
+    "data viz",
+    "embeds",
+    "explainers"
+   ],
+   "lines": 600,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/play/index.html",
+    "wait_ms": 5000,
+    "notes": "studio/index.html also loads padel.js; plays come from site/tactics/plays.js"
+   },
+   "shot": "shots/padel-studio-2d-renderer.jpg"
+  },
+  {
+   "id": "padel-film-player",
+   "title": "Padel Studio film player, editions 1 to 6",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "commit": "269e5ca7d95e1596a6993ff555db51faa5355fce",
+   "paths": [
+    "site/studio/assets/film6.js",
+    "site/studio/assets/film5.js",
+    "site/studio/assets/film4.js",
+    "site/studio/assets/film3.js",
+    "site/studio/assets/film2.js",
+    "site/studio/assets/film.js",
+    "site/studio/films/lesson-tour/index.html",
+    "site/studio/films/hub-trailer/index.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no library; needs padel.js; the film's scenes.json, audio and images from the film folder",
+   "what": "Plays a narrated film described as data (scenes.json: scenes with seconds, narration, on-screen text, one audio file) where play scenes are drawn by the padel renderer and title, card, still and end scenes are drawn as text or pictures. Each edition is frozen and the next adds features: looping plays with alternating views, sentence captions, stills with push-in, landscape and portrait formats, an overview of lessons, lesson wipes and a progress bar, a live top-down map beside the behind view, and player controls. Voice goes through WebAudio so a Record button captures picture and sound with MediaRecorder.",
+   "techniques": [
+    "scenes.json film format",
+    "timed caption cues",
+    "WebAudio voice",
+    "MediaRecorder capture",
+    "portrait and landscape cuts",
+    "picture-in-picture map",
+    "frozen editions for stable digests"
+   ],
+   "reuse": "Mount film6.js on an element with data-src pointing to a scenes.json; replace the play-scene drawing with your own renderer to make narrated explainers on other subjects. The scenes.json shape follows the Sovereign Web Studio's format.",
+   "fits": [
+    "video recording",
+    "explainers",
+    "title cards",
+    "sport"
+   ],
+   "lines": 860,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/films/lesson-tour/index.html",
+    "wait_ms": 8000,
+    "notes": "needs v0.5/scenes.json, audio and images, which are not in the sparse clone (json and media not checked out); use a full checkout. Press play to start."
+   },
+   "shot": "shots/padel-film-player.jpg"
+  },
+  {
+   "id": "padel-video-desk",
+   "title": "Padel Studio video desk (drawing over a coach's video, on-device pose)",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "commit": "269e5ca7d95e1596a6993ff555db51faa5355fce",
+   "paths": [
+    "site/studio/assets/video.js",
+    "site/studio/assets/pose.js",
+    "site/studio/video/index.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no library for drawing; pose.js loads MediaPipe pose landmarker (Apache-2.0) from the studio's own media vault on demand",
+   "what": "Opens a coach's video from their device (never uploaded) and lets them mark moments, draw on a canvas over the video, set the court corners (homography) and place players on a court map, saving the analysis as a padel-analysis/1 file. pose.js finds players in a frame on the device with MediaPipe.",
+   "techniques": [
+    "canvas ink over video",
+    "homography from four corners",
+    "local-only file handling",
+    "on-device pose detection"
+   ],
+   "reuse": "Lift video.js for any annotate-a-video tool; the corner-to-court mapping is the reusable core.",
+   "fits": [
+    "sport",
+    "tools"
+   ],
+   "lines": 375,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/video/index.html",
+    "wait_ms": 3000,
+    "notes": "needs a local video file picked by the user; only the empty desk renders without one"
+   }
+  },
+  {
+   "id": "padel-cinematic-reel",
+   "title": "Cinematic player reel, video as code (three.js monogram, collage, portals)",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "commit": "269e5ca7d95e1596a6993ff555db51faa5355fce",
+   "paths": [
+    "docs/studio/productions/<id>-reel/v0.11/index.html",
+    "docs/studio/productions/<id>-reel/v0.11/render.js",
+    "docs/studio/productions/<id>-reel/v0.10/index.html",
+    "docs/studio/productions/<id>-reel/v0.1/index.html ... v0.9/index.html",
+    "docs/studio/productions/<id>-reel/production/alt-v0.1/index.html",
+    "docs/studio/productions/<id>-reel/production/experiments/index.html",
+    "docs/studio/productions/<id>-reel/production/experiments/fly.html",
+    "docs/studio/productions/<id>-reel/render.cjs"
+   ],
+   "kind": "mixed",
+   "three_version": "0.187.0",
+   "loads_from": "import map to ./assets/three/build/three.module.js and ./assets/three/examples/jsm/ (assembled locally, not in git; manifest.txt SHA-256 of three.core.js and three.module.js match the 0.187.0 files on cdn.tool.sovereignweb.site)",
+   "what": "A 1080x1920, about 34 s promotional reel for a padel coach, drawn frame by frame by go(t): an extruded SVG monogram in metal (ExtrudeGeometry, RoomEnvironment, ACES tone mapping), a collage of photo cards flying in on music stabs, a 'portals' glide through photo planes, and a 2D layer for grading, type (Cinzel, Inter) and credits. Cuts are timed to downbeats and onsets measured on the music track through a warp(t) function. v0.1 to v0.10 are earlier cuts; experiments/ holds transition tests (collage, monogram window, shutter, fractal zoom, fly-through, portals). render.js drives the page in headless Chromium with Playwright and pipes frames to ffmpeg.",
+   "techniques": [
+    "video as code: go(t) pure frame function",
+    "extruded SVG logo",
+    "PMREM environment lighting",
+    "photo cards as textured planes",
+    "fly-through camera",
+    "beat-synced cuts from measured onsets",
+    "WebGL canvas composited into 2D canvas",
+    "Playwright plus ffmpeg rendering"
+   ],
+   "reuse": "Copy v0.11/index.html and render.js; swap the SVG, photos, palette and SHOTS list. The monogram extrude, portals and collage blocks are each self-contained and can be lifted as title-card or transition effects.",
+   "fits": [
+    "video recording",
+    "title cards",
+    "sport",
+    "transitions"
+   ],
+   "lines": 400,
+   "licence": "no LICENSE file in repo",
+   "consent": "path and code contain a private person's name and photos; given by role (the reel's subject). README says internal, not for publishing until consent is recorded",
+   "render": {
+    "serve_root": "docs/studio/productions/<id>-reel/v0.11",
+    "page": "index.html",
+    "wait_ms": 15000,
+    "notes": "not standalone from git: assets/ (three.js, fonts, SVGs, photos) are assembled locally per manifest.txt and are not committed; page sets body[data-ready] and exposes window.__reel.go(t)"
+   }
+  },
+  {
+   "id": "padel-reel-draft1-three",
+   "title": "Programmatic career reel, draft 1 (three.js court, dust, photo planes)",
+   "repo": "SovereignWebsite/Site__Sport__Padel__Richard",
+   "commit": "18bf3f1ac0ab24b1ca928277f4bca8b5d74e062a",
+   "paths": [
+    "tools/reel/index.html",
+    "tools/reel/render.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "./assets/three.module.min.js, copied from Site__Agent__Studio site/productions/assets/vendor/three-0.187.0/ (assembled, not committed)",
+   "what": "A 1280x720 reel of a player's career facts: a wireframe padel court in LineSegments, a Points dust field, a ball, and photos on planes with fading frames, with a 2D canvas layer for words, logo and progress. One function go(t) draws any moment so renders are repeatable. Draft 1, superseded by the cinematic reel in Site__Sport__Padel.",
+   "techniques": [
+    "video as code",
+    "line-segment court",
+    "points particles",
+    "seeded random",
+    "textured photo planes",
+    "Playwright frame capture to ffmpeg"
+   ],
+   "reuse": "A simple template for fact-card reels: edit the SC scene list (photo, kicker, headline, sub, caption) and the palette.",
+   "fits": [
+    "video recording",
+    "title cards",
+    "sport"
+   ],
+   "lines": 117,
+   "licence": "no LICENSE file in repo",
+   "consent": "repo name contains a first name; content is about that person; given by role",
+   "render": {
+    "serve_root": "tools/reel",
+    "page": "index.html",
+    "wait_ms": 8000,
+    "notes": "not standalone from git: assets/ (three.module.min.js, font, SVGs, photos) must be assembled as tools/reel/README.md lists"
+   }
+  },
+  {
+   "id": "padel-court-ball-arcs-webgl",
+   "title": "Padel court with flying ball arcs (raw WebGL background)",
+   "repo": "SovereignWebsite/Site__Sport__Padel__Dima",
+   "commit": "aefcd8fece49c5cb2a86ab5e1dc6a9c5aad43e5e",
+   "paths": [
+    "site/designs/court.js",
+    "site/designs/5/index.html"
+   ],
+   "kind": "raw WebGL",
+   "three_version": "",
+   "loads_from": "no library; plain WebGL 1",
+   "what": "Draws a padel court in lines with balls flying in arcs as round point sprites, under a slow orbiting camera, into any canvas[data-court-gl]. Pauses when off screen, shows one still frame for reduced motion, and leaves the canvas empty if WebGL is missing. Used as the hero background of design 5 of the repo's site.",
+   "techniques": [
+    "GL_LINES court",
+    "point sprites with soft edge",
+    "depth fade",
+    "camera orbit",
+    "IntersectionObserver pause",
+    "reduced motion"
+   ],
+   "reuse": "Add <canvas data-court-gl> and the script; change the line list and arc parameters for another sport or a generic animated backdrop. About 100 lines.",
+   "fits": [
+    "backgrounds",
+    "sport"
+   ],
+   "lines": 106,
+   "licence": "no LICENSE file in repo",
+   "consent": "repo name contains a first name; given by role",
+   "render": {
+    "serve_root": "site",
+    "page": "designs/5/index.html",
+    "wait_ms": 4000,
+    "notes": "none"
+   }
+  },
+  {
+   "id": "cdn-three-0-187-0",
+   "title": "Self-hosted three.js 0.187.0 on cdn.tool.sovereignweb.site",
+   "repo": "SovereignWebsite/Site__Tool__CDN",
+   "commit": "86dd732f041a3ff3a18cccf65e693ad0a3260bec",
+   "paths": [
+    "site/three/0.187.0/build/three.module.js",
+    "site/three/0.187.0/build/three.core.js",
+    "site/three/0.187.0/examples/jsm/loaders/GLTFLoader.js",
+    "site/three/0.187.0/examples/jsm/utils/BufferGeometryUtils.js",
+    "site/three/0.187.0/examples/jsm/utils/SkeletonUtils.js",
+    "site/three/0.187.0/SOURCE.md",
+    "site/three/0.187.0/LICENSE"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "https://cdn.tool.sovereignweb.site/three/0.187.0/ (GitHub Pages, any origin)",
+   "what": "The only library vendored here: five files of three.js 0.187.0 copied unchanged from the npm tarball, each with its SHA-256 in SOURCE.md, plus the MIT licence. Exactly: build/three.module.js, build/three.core.js, examples/jsm/loaders/GLTFLoader.js, examples/jsm/utils/BufferGeometryUtils.js, examples/jsm/utils/SkeletonUtils.js. Version folders are immutable; a new version is a new folder.",
+   "techniques": [
+    "immutable versioned folders",
+    "SHA-256 per file",
+    "import map"
+   ],
+   "reuse": "Import map: \"three\": \"https://cdn.tool.sovereignweb.site/three/0.187.0/build/three.module.js\", \"three/addons/\": \"https://cdn.tool.sovereignweb.site/three/0.187.0/examples/jsm/\". Only GLTFLoader and its two helpers exist under addons; SVGLoader, RoomEnvironment, OrbitControls, EffectComposer and the minified build are NOT served here.",
+   "fits": [
+    "library"
+   ],
+   "lines": 0,
+   "licence": "three.js MIT (site/three/0.187.0/LICENSE); no LICENSE file for the repo itself",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "index.html",
+    "wait_ms": 1000,
+    "notes": "a library host, nothing to render"
+   },
+   "shot": "shots/cdn-three-0-187-0.jpg"
+  },
+  {
+   "id": "aws-sequence-stage",
+   "title": "Sequence stage: actors as cards, messages as packets (three.js)",
+   "repo": "SovereignWebsite/Site__Agent__AWS",
+   "commit": "fe8c71f316d0f93d6d4deadafd0b57fc01e8530b",
+   "paths": [
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/_engine/seq.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/_engine/cast.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/eph-setup/scene.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/eph-execute/scene.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/eph-refuse/scene.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/eph-teardown/scene.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "THREE passed in by the lab harness from ../assets/vendor/three-0.187.0/three.module.min.js (vendored in the repo)",
+   "what": "A data-driven sequence-diagram stage in 3D: actors are cards in a field of light laid out in rows, and each step sends a packet (plain, sealed envelope, signed, key) flying between cards while the camera follows; step kinds include self pulse, refused (the packet breaks) and kill (the card fades). cast.js fixes one shared layout of actors and the four eph-* scenes are each about 20 lines of step rows. Every frame is a pure function of t, so scrubbing and capture are exact.",
+   "techniques": [
+    "data-driven sequence diagram",
+    "flying packets",
+    "camera follow",
+    "fixed-seed particles",
+    "pure function of t",
+    "canvas text textures"
+   ],
+   "reuse": "import { makeScene } from seq.js and pass { actors: [{id,label,sub,x,y,tone}], steps: [{from,to,label,t0,t1,kind,packet}], title }; it returns a lab scene { render(t,w,h), dispose() }. Ideal for drawing agents exchanging messages.",
+   "fits": [
+    "agents/graph",
+    "explainers",
+    "video recording",
+    "security flows"
+   ],
+   "lines": 200,
+   "licence": "no LICENSE file in repo; file headers say Apache-2.0",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/factory/dinis-cruz/cl-8/lambda/ephemeral",
+    "page": "lab/index.html?scene=eph-setup",
+    "wait_ms": 6000,
+    "notes": "needs lab/scenes.json (not in sparse clone) and the vendored three.module.min.js (in git, may not be checked out); add &t=<s> to freeze a frame"
+   },
+   "f0021": true
+  },
+  {
+   "id": "aws-token-gate-scene",
+   "title": "Token gate scene: Google sign-in to one hour of AWS credentials (three.js)",
+   "repo": "SovereignWebsite/Site__Agent__AWS",
+   "commit": "fe8c71f316d0f93d6d4deadafd0b57fc01e8530b",
+   "paths": [
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/dd-token-gate/scene.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "THREE passed in by the lab harness (vendored three-0.187.0 min build)",
+   "what": "A 15 s scripted scene: the camera lands on a browser window, a sign-in is pressed, an ID token card is stamped and flies to an STS gate, a lock checks two fields with turning tumblers, and a credentials card returns with a ring timer counting down. The page says it is the Sovereign Web Studio's own token-gate scene reused here.",
+   "techniques": [
+    "scripted camera",
+    "cards with canvas textures",
+    "lock and tumbler animation",
+    "ring timer",
+    "pure function of t"
+   ],
+   "reuse": "Follows the lab contract (export meta and create({canvas, THREE, reduced})); change the labels and fields for any token or handshake explainer.",
+   "fits": [
+    "explainers",
+    "security flows",
+    "agents/graph",
+    "video recording"
+   ],
+   "lines": 280,
+   "licence": "no LICENSE file in repo; file header says Apache-2.0",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/factory/dinis-cruz/cl-8/lambda/ephemeral",
+    "page": "lab/index.html?scene=dd-token-gate",
+    "wait_ms": 6000,
+    "notes": "needs lab/scenes.json listing it (not in sparse clone)"
+   }
+  },
+  {
+   "id": "aws-scene-lab-harness",
+   "title": "Scene lab harness (one scene, scrub, freeze, portrait)",
+   "repo": "SovereignWebsite/Site__Agent__AWS",
+   "commit": "fe8c71f316d0f93d6d4deadafd0b57fc01e8530b",
+   "paths": [
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/harness.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/lab/index.html"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "dynamic import of ../assets/vendor/three-0.187.0/three.module.min.js",
+   "what": "Plays one scene module on its own with play, pause and a seek bar so it can be judged before joining a production. Defines the scene contract: export meta { id, title, beat, seconds, sources } and create({ canvas, THREE, reduced }) returning { render(t,w,h), dispose() }, with ?scene, ?t and ?portrait=1. Exposes window.__seek and data-ready for capture. Header says it follows Site__Agent__Studio's harness.",
+   "techniques": [
+    "scene module contract",
+    "deterministic scrubbing",
+    "capture hooks"
+   ],
+   "reuse": "Copy harness.js and index.html next to a scenes.json and scene folders; any three.js scene that meets the contract plugs in.",
+   "fits": [
+    "video recording",
+    "tools"
+   ],
+   "lines": 81,
+   "licence": "no LICENSE file in repo; file header says Apache-2.0",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/factory/dinis-cruz/cl-8/lambda/ephemeral",
+    "page": "lab/index.html",
+    "wait_ms": 6000,
+    "notes": "needs lab/scenes.json (not in sparse clone)"
+   }
+  },
+  {
+   "id": "aws-productions-player3",
+   "title": "Productions player, edition 3 (raw WebGL scenes, voice, captions, capture)",
+   "repo": "SovereignWebsite/Site__Agent__AWS",
+   "commit": "fe8c71f316d0f93d6d4deadafd0b57fc01e8530b",
+   "paths": [
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/assets/player3.js",
+    "site/factory/dinis-cruz/cl-8/lambda/ephemeral/index.html"
+   ],
+   "kind": "mixed",
+   "three_version": "0.187.0",
+   "loads_from": "own WebGL for backgrounds and particles; three.js 0.187.0 vendored for lab scenes; film.json from the page folder",
+   "what": "The Sovereign Web Studio's productions player (copy, edition 3): plays a film of scenes drawn with plain WebGL (gradient background shader, textured layers, 7000 glowing point particles) and three.js lab scenes, with a voice track, timed captions, a capture button (MediaRecorder) and an experimental local teleprompter. Edition 3 adds per-scene captions: false. Used here for the ephemeral compute film.",
+   "techniques": [
+    "gradient and vignette shader",
+    "additive point particles",
+    "timed captions",
+    "MediaRecorder capture",
+    "brand end cards"
+   ],
+   "reuse": "Point it at a film.json; the original lives in Site__Agent__Studio, so reuse from there rather than this copy.",
+   "fits": [
+    "video recording",
+    "explainers",
+    "title cards",
+    "backgrounds"
+   ],
+   "lines": 357,
+   "licence": "no LICENSE file in repo; file header says Apache-2.0",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/factory/dinis-cruz/cl-8/lambda/ephemeral",
+    "page": "index.html",
+    "wait_ms": 8000,
+    "notes": "needs film.json and lab/scenes.json (not in sparse clone) and brand assets under /productions/ that may not exist on this site"
+   }
+  },
+  {
+   "id": "ruv-hive-3d",
+   "title": "The Hive in 3D: queen, worker rings, vault, policy shell (three.js r128)",
+   "repo": "SGit-AI/SGit-AI__Website__Ruv",
+   "commit": "47b447585111b213071fda4e90c21927152071b7",
+   "paths": [
+    "site/studio/v6/index.html",
+    "site/assets/clock.js"
+   ],
+   "kind": "three.js",
+   "three_version": "r128",
+   "loads_from": "vendored site/vendor/three.js-r128.min.js (global THREE)",
+   "what": "A 40 s looping 3D view of an AI agent swarm: a queen node, rings of workers in eight role colours, a vault with a padlock emblem, a dynamic mesh of edges, an ABP policy shell, and pulses for memory messages and actions sent from queen or workers, with HTML labels and a HUD. Numbers come from the site's run data (report.json, abp.json) of a recorded hive run.",
+   "techniques": [
+    "icosahedron nodes",
+    "dynamic line segments",
+    "travelling pulses",
+    "HTML labels projected from 3D",
+    "drag camera",
+    "virtual clock loop"
+   ],
+   "reuse": "Replace report.json and abp.json with another run's agents and actions; ROLES holds the role colours. Strong base for an agent-network scene.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "video recording"
+   ],
+   "lines": 466,
+   "licence": "Apache-2.0 (LICENSE)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/v6/index.html",
+    "wait_ms": 8000,
+    "notes": "needs site/data/report.json and abp.json (not in sparse clone); ?once plays once and holds"
+   },
+   "f0021": true
+  },
+  {
+   "id": "ruv-city-of-vaults",
+   "title": "The city of vaults: role streets, commit towers, policy wall, traffic (three.js r128)",
+   "repo": "SGit-AI/SGit-AI__Website__Ruv",
+   "commit": "47b447585111b213071fda4e90c21927152071b7",
+   "paths": [
+    "site/studio/v7/index.html"
+   ],
+   "kind": "three.js",
+   "three_version": "r128",
+   "loads_from": "vendored site/vendor/three.js-r128.min.js",
+   "what": "A 40 s looping city where each agent role is a street of building floors (vault branches), merges bridge into a 'current' tower, a wall with gates stands for the ABP policy, chained streetlights are receipt ledgers, and traffic shows 11 actions over two runs; a HUD feed lists commits from the run history. Data from poc2-history.json or poc2-run.txt.",
+   "techniques": [
+    "instanced glow discs",
+    "box buildings",
+    "tube roads",
+    "canvas textures",
+    "traffic along paths",
+    "loop clock"
+   ],
+   "reuse": "Feed another commit history and role list; the street-per-role layout fits any branches-per-agent picture.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "factory",
+    "video recording"
+   ],
+   "lines": 464,
+   "licence": "Apache-2.0 (LICENSE)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/v7/index.html",
+    "wait_ms": 8000,
+    "notes": "needs site/data/poc2-history.json or poc2-run.txt (not in sparse clone)"
+   },
+   "f0021": true
+  },
+  {
+   "id": "ruv-studio-2d-versions",
+   "title": "Agent swarm story in five 2D animations (SVG and canvas)",
+   "repo": "SGit-AI/SGit-AI__Website__Ruv",
+   "commit": "47b447585111b213071fda4e90c21927152071b7",
+   "paths": [
+    "site/studio/v4/index.html",
+    "site/studio/v2/index.html",
+    "site/studio/v1/index.html",
+    "site/studio/v3/index.html",
+    "site/studio/v5/index.html",
+    "site/studio/index.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no library",
+   "what": "The same story as v6 and v7 drawn in 2D: v1 a diagram that builds, v2 messages in flight, v3 vault lanes, v4 the policy gate (canvas 2D), v5 an isometric office (SVG). studio/index.html lists all seven with MP4 recordings made in headless Chromium.",
+   "techniques": [
+    "SVG animation",
+    "canvas 2D particles through a gate",
+    "isometric drawing",
+    "virtual clock"
+   ],
+   "reuse": "v2 (messages between agents) and v4 (policy gate) are the most liftable; each is one HTML file reading the site's data.",
+   "fits": [
+    "agents/graph",
+    "explainers"
+   ],
+   "lines": 1700,
+   "licence": "Apache-2.0 (LICENSE)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/v4/index.html",
+    "wait_ms": 6000,
+    "notes": "needs site/data/*.json (not in sparse clone)"
+   },
+   "shot": "shots/ruv-studio-2d-versions.jpg"
+  },
+  {
+   "id": "ruv-virtual-clock",
+   "title": "Virtual clock for animated pages (pause, seek, speed)",
+   "repo": "SGit-AI/SGit-AI__Website__Ruv",
+   "commit": "47b447585111b213071fda4e90c21927152071b7",
+   "paths": [
+    "site/assets/clock.js"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "no library",
+   "what": "Loaded first on an animation page, it replaces performance.now, Date.now, requestAnimationFrame, setTimeout and setInterval with versions driven by one virtual clock and keeps CSS animations, Web Animations and video in step, so a player can pause, change rate, step and seek any page without changing it. ?ruvt=12.5 starts the page 12.5 s in; ruvLoop(t, loop, hold) supports ?once.",
+   "techniques": [
+    "time virtualisation",
+    "deterministic capture",
+    "seek by fast-forward"
+   ],
+   "reuse": "Add <script src=clock.js> before anything else and drive it with RuvClock.pause/play/setRate/seek. Useful for frame-exact recording of any WebGL or canvas page.",
+   "fits": [
+    "video recording",
+    "tools"
+   ],
+   "lines": 102,
+   "licence": "Apache-2.0 (LICENSE)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "studio/v6/index.html?ruvt=10",
+    "wait_ms": 6000,
+    "notes": "a utility; seen through any page that loads it"
+   }
+  },
+  {
+   "id": "f0016-three-agents-one-vault",
+   "title": "Three agents, one vault: vertical documentary animation (shader backdrop and canvas 2D)",
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
+   "commit": "d00c64adb629094a3c02dd42c2ba78e43a6c8563",
+   "paths": [
+    "productions/three-agents-one-vault/film/index.html"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "no library; self-contained single HTML file with the story as inline JSON",
+   "what": "An 86 s 540x960 animation telling how three AI agent sessions shared one encrypted vault and their work reached an iPad: seven scenes with titles, captions and drawn props (terminals, badges, traces, a tablet). A WebGL fragment shader paints the backdrop (glow, moving grid, grain, per-scene palette) into an offscreen canvas that the 2D canvas composites under the drawings; play button and seek bar.",
+   "techniques": [
+    "full-screen fragment shader backdrop",
+    "offscreen WebGL into 2D canvas",
+    "inline JSON story",
+    "trace lines with progress",
+    "seekable timeline"
+   ],
+   "reuse": "Edit the <script id=story> JSON (start, title, label, lines) and the artwork(i) function per scene; the shader backdrop function setupBackground() lifts on its own.",
+   "fits": [
+    "agents/graph",
+    "explainers",
+    "backgrounds",
+    "title cards"
+   ],
+   "lines": 282,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "productions/three-agents-one-vault/film",
+    "page": "index.html",
+    "wait_ms": 3000,
+    "notes": "press Play, or drag the seek bar"
+   },
+   "shot": "shots/f0016-three-agents-one-vault.jpg",
+   "f0021": true
+  },
+  {
+   "id": "f0016-transition-studies",
+   "title": "Transition studies between two film stills (canvas 2D)",
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
+   "commit": "d00c64adb629094a3c02dd42c2ba78e43a6c8563",
+   "paths": [
+    "experiments/index.html",
+    "experiments/study.template.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no library; stills referenced from inline JSON",
+   "what": "A side-by-side study page for transitions between two film stills (dissolve, a lid, a bauble) over 72 frames at 24 fps, with a comparison view at the same time. study.template.html is the template version of the same page.",
+   "techniques": [
+    "image cover crop",
+    "four-corner warp target",
+    "frame-stepped transitions",
+    "compare view"
+   ],
+   "reuse": "The paint(canvas, treatment, at) function holds the transitions; swap the stills.",
+   "fits": [
+    "transitions",
+    "video recording"
+   ],
+   "lines": 244,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "experiments",
+    "page": "index.html",
+    "wait_ms": 3000,
+    "notes": "film stills are images, not in the sparse clone"
+   },
+   "shot": "shots/f0016-transition-studies.jpg"
+  },
+  {
+   "id": "factory-f0004-story-video",
+   "title": "Story video template: shader background, SVG art, captions, rendered to MP4",
+   "repo": "SovereignWeb-Site/Site__Factory",
+   "commit": "babd1e9fab94dc8b3b9fc9458d73cf4068ec9ef0",
+   "paths": [
+    "requests/F-0004/src/video.html",
+    "requests/F-0004/src/render-video.js"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "no library in the page; render-video.js uses Playwright with Chromium and ffmpeg",
+   "what": "An 854x480 scene template for a pitch-pack story video about a fictional bakery: a WebGL fragment shader draws a slow wave gradient background, each 6 s scene shows a headline, caption and small animated SVG illustration, with a progress bar. render-video.js fills __SCENES__ from content.json and renders the MP4 at 15 fps plus one still per scene.",
+   "techniques": [
+    "full-screen fragment shader",
+    "setTime(t) deterministic frame",
+    "SVG art per scene",
+    "Playwright plus ffmpeg"
+   ],
+   "reuse": "Supply [[headline, caption], ...] and your own ART functions; the shader and setTime pattern lift directly.",
+   "fits": [
+    "video recording",
+    "backgrounds",
+    "title cards",
+    "product"
+   ],
+   "lines": 80,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted (names in the page are stated as invented)",
+   "render": {
+    "serve_root": "requests/F-0004/src",
+    "page": "video.html",
+    "wait_ms": 2000,
+    "notes": "not standalone: __SCENES__ is a placeholder that render-video.js replaces; substitute a scene array first"
+   }
+  },
+  {
+   "id": "conductor-padel-explainer-reel",
+   "title": "Padel explainer reel renderer, vertical 1080x1920 (canvas 2D)",
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "commit": "bbff9131dfb031e0a743cb86d501b49be5872054",
+   "paths": [
+    "site/factory/dinis-cruz/cl-8/padel-movie/render/reel.js",
+    "site/factory/dinis-cruz/cl-8/padel-movie/render/render.mjs",
+    "site/factory/dinis-cruz/cl-8/padel-movie/render/script-01.js",
+    "site/factory/dinis-cruz/cl-8/padel-movie/render/script-02.js",
+    "site/factory/dinis-cruz/cl-8/padel-movie/render/script-03.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "Site__Sport__Padel's padel.js and figures.js loaded unchanged beside it (not in this repo)",
+   "what": "Draws vertical explainer reels frame by frame on top of the Padel Studio renderer, adding its own theme, glow rings, chips, cones and cards; a script file sets window.REEL = { beats } and render.mjs calls window.reelFrame(t) per frame.",
+   "techniques": [
+    "beat script",
+    "frame function",
+    "safe zones per format",
+    "reuse of another site's renderer"
+   ],
+   "reuse": "Write a new script-NN.js of beats; needs padel.js, figures.js and colours.js copied beside reel.js.",
+   "fits": [
+    "sport",
+    "video recording",
+    "explainers"
+   ],
+   "lines": 177,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/factory/dinis-cruz/cl-8/padel-movie/render",
+    "page": "reel.template",
+    "wait_ms": 4000,
+    "notes": "not standalone: padel.js, figures.js and colours.js must be copied beside it; render.mjs drives it"
+   }
+  },
+  {
+   "id": "agilecell-film-renderer-playwright-ffmpeg",
+   "title": "Frame-stepped film renderer (Playwright to ffmpeg MP4)",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "tools/render.js",
+    "tools/shoot.js"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "npm: playwright (Chromium, SwiftShader GL flags); system ffmpeg and ffprobe",
+   "what": "render.js opens a film's draft page in headless Chromium, calls the player's go(t) for every frame at a fixed fps (a deterministic virtual clock: no real-time playback), reads the canvas with toDataURL as JPEG and pipes the frames to ffmpeg (image2pipe, libx264, crf 18). Each scene's voice file from scenes.json is delayed with adelay to its start plus a lead and mixed with amix, then ffprobe checks the video and file lengths match the film. shoot.js takes PNG stills of a single lab scene at given times through window.__seek. Header says it is adapted from Site__Agent__Studio site/productions/_build/render.js (Apache-2.0).",
+   "techniques": [
+    "virtual clock",
+    "frame stepping via seek",
+    "Playwright headless Chromium",
+    "SwiftShader WebGL",
+    "canvas toDataURL",
+    "ffmpeg image2pipe",
+    "audio placement with adelay and amix",
+    "length check with ffprobe",
+    "landscape/portrait flip"
+   ],
+   "reuse": "Any page that exposes a seekable player (an object with go(t) returning a promise and a canvas) can be recorded by changing the selector and the scenes.json reader. Usage: node tools/render.js <film dir>/<version> <draft slug> <out.mp4> [port] [--landscape] [--fps 30] [--from s] [--to s], with the built site served locally.",
+   "fits": [
+    "video recording"
+   ],
+   "lines": 72,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "",
+    "page": "",
+    "wait_ms": 0,
+    "notes": "not standalone: a Node CLI; needs the built _site (tools/site_build.mjs and .github/ci/build.mjs) and scenes.json files, which are not in this sparse clone"
+   }
+  },
+  {
+   "id": "productions-player2",
+   "title": "Productions player 2 (raw WebGL particles, captions, scene components, MediaRecorder capture)",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/player/player2.js",
+    "site/player/vendor/three-0.187.0/three.module.min.js",
+    "(variant) SovereignWebsite/AgileCell__Video__Sovereign-Creation@f8b9bc64186a33b5320c5361e9d84f61a59e1da4 site/v/v0.12-34791153/player/player2.js"
+   ],
+   "kind": "mixed",
+   "three_version": "0.187.0",
+   "loads_from": "vendored site/player/vendor/three-0.187.0/three.module.min.js, imported dynamically only for scene components",
+   "what": "The productions film player: reads a scenes.json (scenes, seconds, narration, theme, format, safe_area), draws a background gradient and a 7000-point particle field with plain WebGL shaders whose shapes (swirl, spine, ring, constellation, streams, bars, page, galaxy and more) follow each scene, and lays a Canvas 2D text layer (titles, word-by-word captions, label pill, brand) over it as a texture. Scenes can instead be three.js scene components from ../lab/<id>/scene.js, loaded and disposed on demand (WEBGL_lose_context). It plays a voice track, has keyboard controls, a capture button using canvas.captureStream(30) plus MediaRecorder (mp4/avc1 or webm), and exposes root.__player with go(t) for frame-accurate seeking. Header credits c.productions and says Apache-2.0; the Sovereign-Creation copy adds a paper theme, shade toggle and navy logo.",
+   "techniques": [
+    "raw WebGL",
+    "GL_POINTS particles",
+    "seeded PRNG",
+    "canvas 2D text layer as texture",
+    "captions",
+    "MediaRecorder",
+    "captureStream",
+    "deterministic seek",
+    "lazy scene loading",
+    "context loss for disposal",
+    "portrait/landscape formats",
+    "reduced motion"
+   ],
+   "reuse": "Mount with mount(rootElement) where root has data-src pointing at a scenes.json, a canvas and [data-role=status]; scene components follow the harness contract. The particle SHAPES table and the MediaRecorder capture block are self-contained and can be lifted on their own.",
+   "fits": [
+    "video recording",
+    "title cards",
+    "backgrounds",
+    "data viz",
+    "captions"
+   ],
+   "lines": 349,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0; three.js vendored with its MIT LICENSE.txt)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "drafts/film6-v0.1/index.html",
+    "wait_ms": 8000,
+    "notes": "needs drafts/<slug>/scenes.json, which is not in this sparse clone (JSON excluded); will show an error without it"
+   }
+  },
+  {
+   "id": "scene-lab-harness-and-blocks-workbench",
+   "title": "Scene component contract, lab harness and blocks workbench",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/harness.js",
+    "site/blocks/blocks.js",
+    "(copies) blocks/lab/harness.js, blocks/site/blocks.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "vendored /player/vendor/three-0.187.0/three.module.min.js (dynamic import)",
+   "what": "Defines the scene component contract used across all three repos: a module exporting meta {id, title, beat, seconds, sources} and create({canvas, THREE, reduced}) returning {render(t, w, h), dispose()}, where render must be a pure function of t. harness.js plays one scene with play, scrub, ?t= freeze and ?portrait=1, and exposes window.__seek for screenshots. blocks.js is a workbench page that draws poster stills of each block from its own code, plays one at a time inline, lists beats and sources, and releases WebGL contexts.",
+   "techniques": [
+    "pure render(t) contract",
+    "dependency injection of THREE",
+    "scrubbing",
+    "poster frames from live code",
+    "WEBGL_lose_context",
+    "reduced motion"
+   ],
+   "reuse": "Copy harness.js beside a lab/<id>/scene.js folder and a lab/scenes.json listing {scenes:[{id,title,beat}]}; any scene written to the contract then runs here, in player2 and through render.js unchanged.",
+   "fits": [
+    "video recording",
+    "scene tooling"
+   ],
+   "lines": 355,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "blocks/index.html?scene=ssc-graph",
+    "wait_ms": 6000,
+    "notes": "blocks.js fetches /blocks/catalogue.json and harness.js fetches lab/scenes.json; neither is in this sparse clone. A tiny page that imports /lab/<id>/scene.js and the vendored three and calls create/render is the simplest way to view a scene"
+   }
+  },
+  {
+   "id": "ssc-research-graph-scene",
+   "title": "Research graph film scene with seeded force layout",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/ssc-graph/scene.js",
+    "site/lab/ssc-graph/layout.js",
+    "site/lab/ssc-graph/data.js",
+    "site/lab/ssc-graph/make-data.mjs",
+    "(copies) blocks/scenes/ssc-graph/*"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected by the harness or player (vendored three 0.187.0)",
+   "what": "Tells the cell's research graph (traditions, communities, languages, places, instruments, with a source on every edge) as a film moment: one tradition lights and its connections draw out as light, then a second, then the links between them, then the camera pulls back to the whole glowing graph with its count. Nodes are GL points with per-node shape (circle, square, triangle, diamond, hexagon, pentagon, ring) drawn in a custom fragment shader; edges are custom-shader ribbons with draw-on and pulses. layout.js is a pure seeded force layout with pins, pulls and optional geo bias, usable in node or a browser.",
+   "techniques": [
+    "ShaderMaterial",
+    "point sprites with SDF shapes",
+    "edge draw-on in shader",
+    "additive blending",
+    "seeded force layout",
+    "camera moves over a fixed layout",
+    "canvas 2D labels"
+   ],
+   "reuse": "Replace data.js with your own {nodes:[[id,type,cls,short,label,lon,lat,source]], edges:[[from,to,relation,source]]} and change the story beats in render(t); layout.js (layoutGraph, prng) lifts on its own for any graph, including agent networks.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "network",
+    "video recording"
+   ],
+   "lines": 600,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/ssc-graph/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: a scene module; needs the harness (lab/scenes.json missing) or a small wrapper page passing THREE from /player/vendor/three-0.187.0/"
+   },
+   "f0021": true
+  },
+  {
+   "id": "ssc-graph-explorer-svg",
+   "title": "Graph explorer web block (SVG)",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/blocks/graph/explorer.js",
+    "site/blocks/graph/explorer.css",
+    "site/blocks/graph/index.html",
+    "(copy) blocks/web/graph-explorer/explorer.js, demo.html"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "no dependencies; fetches one graph JSON",
+   "what": "An animated, story-led explorer of the same research graph, drawn in SVG with the site's colour tokens. Every fact comes from the data file and every connection keeps its source; prefers-reduced-motion turns off animation and autoplay. Not WebGL, but it is the web counterpart of the ssc-graph film scene.",
+   "techniques": [
+    "SVG",
+    "animated graph story",
+    "reduced motion",
+    "themeable via CSS tokens"
+   ],
+   "reuse": "import { mount } from './explorer.js'; await mount(el, { url: '/data/graph.json' }). Data contract described in blocks/web/graph-explorer/README.md (not checked out here).",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "network"
+   ],
+   "lines": 702,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "blocks/graph/index.html",
+    "wait_ms": 5000,
+    "notes": "needs /data/graph.json, not in this sparse clone"
+   },
+   "shot": "shots/ssc-graph-explorer-svg.jpg"
+  },
+  {
+   "id": "ssc-one-string-shader-scenes",
+   "title": "One string, many fields: night field, river plain and string scenes",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/ssc-bena/scene.js",
+    "site/lab/ssc-fields/scene.js",
+    "site/lab/ssc-open/scene.js",
+    "(copies) film/scenes/ssc-bena, ssc-fields, ssc-open"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected by the harness or player (vendored three 0.187.0)",
+   "what": "Three scenes of the first folk heritage film. ssc-bena: a night field, a ring of lamps and an audience of warm points, a camera that comes down to one light and a long close view of a bowed string ringing as a standing wave. ssc-fields: a high drifting view of a braided river plain with paddy rows and lights, threads passing between lights, then a field with seeds as sparks and rising shoots. ssc-open: the cover and credits frame, an amber string trembling over a river plain, seven points gathering into one.",
+   "techniques": [
+    "ShaderMaterial",
+    "points",
+    "additive blending",
+    "PerspectiveCamera moves",
+    "standing wave in shader",
+    "long exposure look",
+    "canvas 2D text texture",
+    "pure render(t)"
+   ],
+   "reuse": "Each is a self-contained scene module to the harness contract; change text and colours at the top of create(). The string and thread shaders are the most portable parts.",
+   "fits": [
+    "backgrounds",
+    "title cards",
+    "landscape",
+    "music"
+   ],
+   "lines": 1157,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/ssc-bena/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module; needs a wrapper page or the harness with lab/scenes.json"
+   }
+  },
+  {
+   "id": "ssc3-river-of-songs-scenes",
+   "title": "Brahmaputra River of Songs scenes (river to globe, threads, braid)",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/ssc3-river/scene.js",
+    "site/lab/ssc3-suite/scene.js",
+    "site/lab/ssc3-four/scene.js",
+    "site/lab/ssc3-open/scene.js",
+    "(copies) blocks/scenes/ssc3-*"
+   ],
+   "kind": "mixed",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected by the harness or player (vendored three 0.187.0)",
+   "what": "Scenes for film 3. ssc3-river (three.js shaders and points): a luminous braided river draws itself across a schematic Assam with lights gathering at real places, then the camera pulls out to a dark globe and the line travels on. ssc3-four: lights gather round a keeper light, then four coloured bands lead across the frame. ssc3-suite: four threads braid into one with an amber thread through it, then a stage. ssc3-open: cover and credits with four threads weaving over a river line. The last three draw on a 2D canvas shown as a texture on an orthographic quad.",
+   "techniques": [
+    "ShaderMaterial",
+    "points",
+    "additive blending",
+    "line draw-on",
+    "globe pull-out",
+    "canvas 2D on orthographic quad",
+    "braided threads",
+    "pure render(t)"
+   ],
+   "reuse": "Scene modules to the harness contract. The braid and thread drawing in ssc3-suite and ssc3-open is plain Canvas 2D and lifts into any page; ssc3-river is the one with real shaders.",
+   "fits": [
+    "map",
+    "backgrounds",
+    "title cards",
+    "data viz"
+   ],
+   "lines": 1206,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/ssc3-river/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module; needs a wrapper page or the harness"
+   }
+  },
+  {
+   "id": "r5-thames-brahmaputra-scenes",
+   "title": "From the Brahmaputra to the Thames: two rivers scenes",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/r5-bridge/scene.js",
+    "site/lab/r5-festival/scene.js",
+    "site/lab/r5-close/scene.js",
+    "(copies) blocks/scenes/r5-*"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected (used only for an orthographic quad with a CanvasTexture)",
+   "what": "Film 5 scenes drawn in Canvas 2D and shown through three.js on a full-frame quad: rivers as lines of light (the Mississippi and the Brahmaputra, the Thames through London), a month of thirty lights filling a calendar row, borough dots, a line-drawn empty stage, and a close with two rivers side by side and credits.",
+   "techniques": [
+    "canvas 2D on orthographic quad",
+    "line draw-on",
+    "timed counters",
+    "calendar fill",
+    "pure render(t)"
+   ],
+   "reuse": "Scene modules to the harness contract; the river paths are hard-coded schematic curves, so swap them for your own polyline.",
+   "fits": [
+    "map",
+    "title cards",
+    "data viz"
+   ],
+   "lines": 700,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/r5-festival/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module"
+   }
+  },
+  {
+   "id": "bg-bagurumba-scenes",
+   "title": "Bagurumba film scenes (ribbons, name card, instruments, close)",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/bg-dance/scene.js",
+    "site/lab/bg-ostad/scene.js",
+    "site/lab/bg-three/scene.js",
+    "site/lab/bg-three/instruments.js",
+    "site/lab/bg-close/scene.js",
+    "(copies) blocks/scenes/bg-*"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected (orthographic quad with CanvasTexture only)",
+   "what": "Film 6 scenes, silent and calm: ribbons of spring colour sweeping in arcs with small lights that loosen into a swaying field (bg-dance), a tribute name card with a single amber light travelling among village lights (bg-ostad), three instruments drawn as line art by a passing light (bg-three, shapes in instruments.js), and threads gathering into one line before the credits (bg-close). Headers state deliberate limits: no figures, no beat in the motion.",
+   "techniques": [
+    "canvas 2D on orthographic quad",
+    "ribbons",
+    "line art",
+    "light sweeps",
+    "pure render(t)"
+   ],
+   "reuse": "Scene modules to the harness contract; bg-dance's ribbon field and bg-close's gathering threads make general calm backgrounds and end cards.",
+   "fits": [
+    "backgrounds",
+    "title cards",
+    "end cards"
+   ],
+   "lines": 755,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "bg-ostad names a public historical figure (a folk dance pioneer, 1926 to 1998) in on-screen text; not a private person",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/bg-dance/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module"
+   }
+  },
+  {
+   "id": "tw-two-teams-agent-kit-and-scenes",
+   "title": "Two teams, one purpose: agent team kit and scenes",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "site/lab/tw-two/kit.js",
+    "site/lab/tw-team/kit.js",
+    "site/lab/tw-team/scene.js",
+    "site/lab/tw-week/scene.js",
+    "site/lab/tw-two/scene.js",
+    "site/lab/tw-close/scene.js",
+    "site/lab/tw-two/data.js",
+    "(identical copy) site/lab/tw-close/kit.js; (copies) blocks/scenes/tw-*"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected (orthographic quad with CanvasTexture)",
+   "what": "Film 4 scenes about an AI agent team: a conductor light with eighteen agent lights tied to it by lines, each taking a job card, a glass wall rule (tw-team); a five-step week rail Ask, Work, Answer, Decide, Report with a request travelling from a person to agents and back through an approval (tw-week); agents with key cards and identicons from real signing fingerprints, signed commits going into a repository folder, and a gate a person must approve before the website (tw-two); the pitch, contacts and credits (tw-close). kit.js is a pure Canvas 2D object kit: drawFolder, drawLight, namePill, drawKeyCard, drawIdenticon, drawCommitChip, drawGate, drawPage, drawBoard.",
+   "techniques": [
+    "canvas 2D object kit",
+    "identicons",
+    "agent lights and links",
+    "approval gate",
+    "message travel",
+    "seeded hash texture",
+    "canvas 2D on orthographic quad",
+    "pure render(t)"
+   ],
+   "reuse": "Import the kit functions and draw onto any 2D context in design pixels with an alpha; feed data.js shaped like the cell's agents, keys and commits. Note tw-team/kit.js is a smaller earlier kit used by tw-team and tw-week; tw-two/kit.js is the fuller one.",
+   "fits": [
+    "agents/graph",
+    "factory",
+    "messages",
+    "explainers"
+   ],
+   "lines": 1450,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted (data.js holds agent ids and public key fields; not reviewed line by line)",
+   "render": {
+    "serve_root": "site",
+    "page": "lab/tw-week/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module"
+   },
+   "f0021": true
+  },
+  {
+   "id": "mk-making-of-cell-scenes",
+   "title": "How one film was made: agent cell constellation and pipeline scenes",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "commit": "f22a575d12c2237d3b6b9389429b4dc43216ab44",
+   "paths": [
+    "film2/scenes/mk-open/scene.js",
+    "film2/scenes/mk-cell/scene.js",
+    "film2/scenes/mk-flow/scene.js",
+    "film2/scenes/mk-sound/scene.js",
+    "film2/data.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected; scenes import ../mk-data/data.js (film2/data.js in this clone appears to be that file)",
+   "what": "The making-of film. mk-open draws the cell as a constellation: one warm person light, seven agents on a ring, helper lights and three repository blocks, with a stack of story cards whose word runs out along the spokes. mk-cell shows agents under their lanes with threads of light as messages between them and a helper light started for one job. mk-flow shows story cards passing a gate with their sources, agents writing code that assembles frames, and review rounds. mk-sound turns the real voice waveforms into ribbons stacked onto a voice track with a playhead.",
+   "techniques": [
+    "ShaderMaterial",
+    "points",
+    "additive blending",
+    "constellation layout",
+    "messages as travelling light",
+    "waveform ribbons",
+    "canvas 2D labels",
+    "pure render(t)"
+   ],
+   "reuse": "Scene modules to the harness contract; swap DATA (agents, helpers, repos, voice envelopes) for your own. mk-open and mk-cell are the closest existing pictures of an agent team exchanging messages.",
+   "fits": [
+    "agents/graph",
+    "factory",
+    "messages",
+    "network",
+    "audio"
+   ],
+   "lines": 1517,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted (film2/data.js comes from git logs; not reviewed line by line for names)",
+   "render": {
+    "serve_root": "film2",
+    "page": "scenes/mk-open/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module that imports ../mk-data/data.js, which does not exist at that path in this clone; needs a wrapper that maps it to film2/data.js and passes THREE"
+   },
+   "f0021": true
+  },
+  {
+   "id": "sc-kit-sovereign-creation-scenes",
+   "title": "Sovereign Creation object kit and scenes (folder, agent lights, key cards, gate, fork)",
+   "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+   "commit": "f8b9bc64186a33b5320c5361e9d84f61a59e1da4",
+   "paths": [
+    "film/scenes/sc-kit/kit.js",
+    "film/scenes/sc-kit/scene.js",
+    "film/scenes/sc-agents/scene.js",
+    "film/scenes/sc-cell/scene.js",
+    "film/scenes/sc-fork/scene.js",
+    "film/scenes/sc-open/scene.js",
+    "film/scenes/sc-proof/scene.js",
+    "film/data.js",
+    "(identical copies) site/v/v0.12-34791153/lab/*"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "0.187.0",
+   "loads_from": "THREE injected by player2 from site/v/v0.12-34791153/player/vendor/three-0.187.0/three.module.min.js",
+   "what": "kit.js is the original shared object kit (490 lines) that the tw-kit in the folk heritage repo re-implements: pure Canvas 2D functions for the repository folder, an agent light, a key card with identicon, a browser page, a film frame, a commit chip, a history trail, a gate and a rented-host mark, textured by a seeded hash. The scenes use it to show a repository as a cell, named agents each with a key and home folder, real commit chips streaming in, a draft passing a person's approval gate, a fork carrying its history, and a proof timeline. All drawn on a 2D canvas under an orthographic WebGL quad, one layout each for 720x1280 and 1280x720.",
+   "techniques": [
+    "canvas 2D object kit",
+    "identicons",
+    "seeded hash texture",
+    "approval gate",
+    "commit chips",
+    "canvas 2D on orthographic quad",
+    "pure render(t)"
+   ],
+   "reuse": "Import kit.js functions (drawFolder, drawLight, drawKeyCard, drawCommitChip, drawGate, drawPage, drawFilmFrame, drawTrail, drawHistory) and draw onto any 2D context with your own DATA; sc-kit/scene.js is a showcase of every object.",
+   "fits": [
+    "agents/graph",
+    "factory",
+    "explainers",
+    "messages"
+   ],
+   "lines": 1446,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site/v/v0.12-34791153",
+    "page": "lab/sc-kit/scene.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene module that imports ../sc-data/data.js (present in site/v/v0.12-34791153/lab/sc-data/); needs a wrapper page passing THREE from player/vendor"
+   }
+  },
+  {
+   "id": "dd-aws-debrief-scenes",
+   "title": "AWS dev-debrief film scenes (door, twin, signed request, token gate, plan diff)",
+   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01",
+   "commit": "b0661b22c893f756e7dd8841b70c28486e7ad1dd",
+   "paths": [
+    "site/film/scenes/dd-door.js",
+    "site/film/scenes/dd-world.js",
+    "site/film/scenes/dd-signed-request.js",
+    "site/film/scenes/dd-token-gate.js",
+    "site/film/scenes/dd-plan-diff.js",
+    "site/film/scenes/dd-cover.js"
+   ],
+   "kind": "three.js",
+   "three_version": "",
+   "loads_from": "THREE injected by a harness (../harness.js is referenced but not in this repo's clone)",
+   "what": "Explainer scenes for a film on a browser page that calls AWS directly, with a synthetic twin. A web page with one door, real AWS as a far ring of service doors and its glass twin; envelopes travelling to both and identical answer cards returning; a request passing four signing stamps that cut teeth into a key (SigV4); a sign-in token card checked by a lock and turned into a timed credential card; a plan diff approved and applied. Canvas 2D drawing on orthographic cameras with ShaderMaterial for composition and camera moves; header says labels and times come from params and no values are shown.",
+   "techniques": [
+    "ShaderMaterial",
+    "OrthographicCamera moves",
+    "canvas 2D texture",
+    "envelopes and stamps",
+    "fixed-seed PRNG in create()",
+    "pure render(t)"
+   ],
+   "reuse": "Scene modules exporting meta and create({canvas, THREE, ...}); the envelope, door ring and gate motifs adapt to any request-flow explainer. dd-cover copies helpers from dd-world rather than importing them.",
+   "fits": [
+    "explainers",
+    "messages",
+    "network",
+    "security"
+   ],
+   "lines": 1722,
+   "licence": "no LICENSE file in repo (file headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "film/scenes/dd-world.js",
+    "wait_ms": 6000,
+    "notes": "not standalone: scene modules only; no harness, player or three.js vendored in this repo"
+   }
+  },
+  {
+   "id": "black-hat-now-agent-galaxy",
+   "title": "Black Hat clip 1a: agent galaxy (WebGL)",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/black-hat/film/clips/now.js",
+    "productions/black-hat/film/engine.js",
+    "productions/black-hat/film/index.html",
+    "productions/black-hat/film/vendor/three.min.js"
+   ],
+   "kind": "three.js",
+   "three_version": "r128 (vendored three.min.js, UMD global THREE)",
+   "loads_from": "vendored productions/black-hat/film/vendor/three.min.js (not in the sparse clone; in git)",
+   "what": "F-0021 relevant. Clip 'What we are doing right now' (78 s, draft v0.2) for the F-0021 Black Hat talk 'Governing Autonomous Agents': one light per agent name in the public repositories (819 points, typed by kind: agents, conductors, maestros, sub-agents, outside models, panel members) born from a central person, forming a spiral galaxy, then regrouping into census discs, 58 cell membranes, a long tail of role types, seats and sessions. Adds account orbits, organisation link lines, growing arcs and nebula haze; the 2D engine draws titles and chrome over the WebGL layer.",
+   "techniques": [
+    "THREE.Points with custom ShaderMaterial (star, soft, ring sprites)",
+    "additive blending",
+    "per-point size/alpha/colour attributes",
+    "layout morphing between keyed formations with swirl and lift",
+    "depth fog in vertex shader",
+    "LineSegments orbits and links",
+    "seeded RNG, pure function of t",
+    "WebGL layer under a 2D canvas overlay",
+    "preserveDrawingBuffer for capture"
+   ],
+   "reuse": "A clip registers with CLIP(id, { duration, gl(THREE, renderer, H) -> { render(t) }, draw(g, t, H) }); load index.html?clip=now. To reuse, keep the points/shader setup and the KEYS/L[layout] functions and replace KINDS counts and layout functions with your own data; positions are computed per frame from t so any time can be seeked.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "backgrounds",
+    "video recording"
+   ],
+   "lines": 645,
+   "licence": "no LICENSE file in repo (vendored three.js is MIT)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "productions/black-hat/film",
+    "page": "index.html?clip=now&export=1",
+    "wait_ms": 6000,
+    "notes": "needs vendor/three.min.js from git (not in the sparse clone); window.seek(t) draws frame t, e.g. seek(20) for the galaxy, seek(30) for cells; window.filmReady resolves when loaded"
+   },
+   "f0021": true
+  },
+  {
+   "id": "black-hat-clip-engine-2d",
+   "title": "Black Hat deterministic canvas clip engine",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/black-hat/film/engine.js",
+    "productions/black-hat/film/clips/governing.js",
+    "productions/black-hat/film/clips/superpower.js",
+    "productions/black-hat/film/clips/incidents.js",
+    "productions/black-hat/film/index.html"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no libraries for 2D; optional vendored three.min.js r128 for clips with a gl layer",
+   "what": "F-0021 relevant. A 1920x1080 clip player where every pixel is a function of t, used for the F-0021 Black Hat clips (governing agents, regulation as Europe's superpower, classifying AI control incidents). The engine supplies rich text with *accent* words and wrapping, a masked 'honest counter' that never shows a wrong number, cards, pills, lines, glows, a set of path-drawn icons (person, key, graph, cell, branch, shield and more), a magenta/teal Black Hat background with strands and drifting dots, kicker and progress chrome, and scrub/play controls.",
+   "techniques": [
+    "pure function of t seek()",
+    "seeded RNG",
+    "rich text layout with accent tokens",
+    "masked number reveal",
+    "Path2D icon set",
+    "radial-gradient glows with lighter compositing",
+    "optional WebGL layer under 2D",
+    "font preloading before first frame"
+   ],
+   "reuse": "Copy engine.js and index.html, write clips/<id>.js calling CLIP(id, { title, kicker, duration, accent, draw(g, t, H) }) and use the helpers on H (text, card, pill, icon, glow, seg, win, ease). Change the C palette and background() for another brand; export.cjs records it.",
+   "fits": [
+    "agents/graph",
+    "title cards",
+    "data viz",
+    "video recording"
+   ],
+   "lines": 926,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "productions/black-hat/film",
+    "page": "index.html?clip=governing",
+    "wait_ms": 4000,
+    "notes": "clips: governing, superpower, incidents (2D) and now (needs vendor/three.min.js); controls appear without export=1; window.seek(t) for a given time"
+   },
+   "f0021": true
+  },
+  {
+   "id": "factory-city-agents-viz",
+   "title": "Factory City: isometric city of agents from git data",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/black-hat/factory-viz/index.html",
+    "productions/black-hat/factory-viz/data.json",
+    "productions/black-hat/factory-viz/extract.py",
+    "productions/black-hat/factory-viz/README.md"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no libraries; fetches data.json beside the page",
+   "what": "F-0021 relevant. An isometric 64 s animation for the F-0021 deck: districts are accounts, each tower is an agent that grows with every commit carrying its Agent: trailer, sparks fly from towers to repository beacons in a ring, gold arcs are Factory request handovers between agents, and a board shows requests F-0001 to F-0023 filling phase by phase. Ten days of real data (7,205 agent commits, 201 agents, 35 repositories at first extraction) play in 30 s, then the camera zooms on one account.",
+   "techniques": [
+    "isometric projection",
+    "camera keyframes between districts",
+    "particles (sparks) on arcs",
+    "data-driven timeline playback",
+    "hover labels",
+    "requestAnimationFrame driven, recordable via virtual clock"
+   ],
+   "reuse": "Run extract.py to build data.json from git logs (Agent: trailers) and Factory requests/*/status.json, or supply the same shape (agents, commits [time, repo, agent], requests with history, repos). Districts layout rows are hard-coded in init(); edit those and ACC_NAME/ACC_COL for other accounts.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "factory",
+    "video recording"
+   ],
+   "lines": 276,
+   "licence": "no LICENSE file in repo",
+   "consent": "README notes one other person's account is left out for lack of a consent record; agents only are named",
+   "render": {
+    "serve_root": "productions/black-hat/factory-viz",
+    "page": "index.html",
+    "wait_ms": 8000,
+    "notes": "needs data.json from git (json not in the sparse clone); ?rec hides controls for recording"
+   },
+   "shot": "shots/factory-city-agents-viz.jpg",
+   "f0021": true
+  },
+  {
+   "id": "vt-virtual-clock-recorder",
+   "title": "Virtual clock (vt.js) and Playwright frame recorder",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/black-hat/factory-viz/vt.js",
+    "productions/black-hat/factory-viz/record.js"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "Node with the playwright package; ffmpeg on the command line",
+   "what": "A recorder for pages that animate on real time (requestAnimationFrame, setTimeout, Date, performance.now) rather than a seek(t) function. vt.js is injected with addInitScript and replaces those clocks; record.js starts it, steps 1000/30 ms per frame, screenshots each frame as JPEG at 1920x1080, then ffmpeg encodes. The README says both come from the F-0014 team visualisation delivery (Site__Delivery__F-0014__Team-Visualisation src/vt.js).",
+   "techniques": [
+    "virtual clock",
+    "monkey-patched rAF/timers/Date/performance.now",
+    "Playwright addInitScript",
+    "frame-by-frame screenshots",
+    "ffmpeg image sequence to H.264"
+   ],
+   "reuse": "Copy vt.js and record.js; serve the page, run URL=... OUT=frames SECS=n node record.js, then ffmpeg -framerate 30 -i frames/f%05d.jpg. Works on any rAF-driven page (three.js or canvas) without changing its code.",
+   "fits": [
+    "video recording"
+   ],
+   "lines": 33,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "productions/black-hat/factory-viz",
+    "page": "index.html?rec",
+    "wait_ms": 3000,
+    "notes": "not standalone: a Node recording tool"
+   }
+  },
+  {
+   "id": "workshop-seek-exporter",
+   "title": "Seek-based parallel Playwright exporter and audio mux",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/black-hat/film/export.cjs",
+    "productions/black-hat/film/mux.sh",
+    "productions/four-modes-one-vault/film/export.cjs",
+    "productions/composer-promo/film/export.cjs",
+    "productions/streaming-tonight/film/export.js",
+    "productions/padel-stream-ad/film/export.js"
+   ],
+   "kind": "mixed",
+   "three_version": "",
+   "loads_from": "Node 22 with playwright; ffmpeg with libx264 (and AAC for mux)",
+   "what": "Exports a deterministic player (window.seek(t) or window.film.seek(t), window.filmReady) frame by frame: opens index.html?export=1 in N parallel pages, each seeks its share of frames and screenshots #stage, then ffmpeg encodes H.264 at CRF 18. Launches Chromium with SwiftShader so WebGL layers render headless. mux.sh adds narration and a music bed with sidechain ducking, loudnorm and fades. The other productions carry variants (stills mode, from/to range, portrait 1080x1920, network blocked, composer audio cut).",
+   "techniques": [
+    "Playwright",
+    "deterministic seek(t)",
+    "parallel jobs",
+    "SwiftShader WebGL headless",
+    "ffmpeg H.264",
+    "ffmpeg sidechaincompress ducking",
+    "loudnorm"
+   ],
+   "reuse": "Any page exposing window.filmReady (resolving to { duration }) and window.seek(t) can use black-hat export.cjs unchanged: node export.cjs <clip> out.mp4 --fps 30 --jobs 4. Then bash mux.sh clip.mp4 out.mp4 --voice vo.mp3 --music bed.mp3.",
+   "fits": [
+    "video recording"
+   ],
+   "lines": 160,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "productions/black-hat/film",
+    "page": "index.html",
+    "wait_ms": 0,
+    "notes": "not standalone: Node/bash tools (export.cjs and mux.sh are in git but not in the sparse clone)"
+   }
+  },
+  {
+   "id": "four-modes-one-vault-set",
+   "title": "Four modes, one vault: 3D set with four stations (portrait)",
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "commit": "540ef7ff24e6285d4a15a1ee96438ec4396ba241",
+   "paths": [
+    "productions/four-modes-one-vault/film/film.js",
+    "productions/four-modes-one-vault/film/timeline.js",
+    "productions/four-modes-one-vault/film/index.html",
+    "productions/four-modes-one-vault/film/vendor/three.min.js"
+   ],
+   "kind": "three.js",
+   "three_version": "r128 (vendored three.min.js)",
+   "loads_from": "vendored productions/four-modes-one-vault/film/vendor/three.min.js (in git, not in the sparse clone)",
+   "what": "An 85 s 9:16 film (draft v0.1, for delivery F-0016) about one encrypted vault shared across four ChatGPT modes (chat, Codex, Work, Dot). One WebGL set: four stations round a server plinth on a shader floor with a focus glow, fog, hemisphere and directional lights, blob shadows, a walking human figure that carries handoffs between stations on a keyed route, camera poses per scene, an iPad screen drawn to a canvas texture, and HTML overlay labels, panels and captions split from the narration cues.",
+   "techniques": [
+    "MeshStandardMaterial set",
+    "ShaderMaterial floor with focus uniform",
+    "fog",
+    "CanvasTexture screens and labels",
+    "keyed route and camera poses",
+    "captions from timeline",
+    "deterministic seek(t)",
+    "WebGL fallback flag"
+   ],
+   "reuse": "timeline.js (window.FILM: scenes with start/end, kicker, headline, vo cues) drives film.js; change scenes and station definitions in 'the set' section. Useful as a template for agents-as-stations with a person moving work between them.",
+   "fits": [
+    "agents/graph",
+    "product",
+    "video recording"
+   ],
+   "lines": 716,
+   "licence": "no LICENSE file in repo (vendored three.js is MIT)",
+   "consent": "the walking figure is a real person (the owner) in the code comments; given by role",
+   "render": {
+    "serve_root": "productions/four-modes-one-vault/film",
+    "page": "index.html?t=30",
+    "wait_ms": 5000,
+    "notes": "needs vendor/three.min.js and film.css from git; ?t= seeks; portrait 1080x1920"
+   }
+  },
+  {
+   "id": "promptugal-reel-compositor",
+   "title": "PrompTugal reel compositor, scene contract and render.mjs",
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "commit": "ac098f77b210ceb4f0b7558d70108c87a1a1d560",
+   "paths": [
+    "production/reel/reel.js",
+    "production/reel/index.html",
+    "production/reel/lib/kit.js",
+    "production/reel/lib/screens.js",
+    "production/render.mjs",
+    "production/timeline.json",
+    "production/timeline-vertical.json",
+    "site/drafts/live/reel/reel.js"
+   ],
+   "kind": "mixed",
+   "three_version": "0.187.0",
+   "loads_from": "vendored ES module production/reel/vendor/three-0.187.0/three.module.min.js (with LICENSE.txt; in git, not in the sparse clone)",
+   "what": "A timeline-driven compositor for an 88 s showreel: timeline.json lists shots (scene module, params, duration), music beats and audio; reel.js draws the shot or the two shots of a transition for any t, over a constant WebGL backdrop, with an AI label, stamp and subtitles. Scenes follow a contract adapted from Site__Agent__Studio's lab harness: create(ctx) -> { render(t, d), dispose() }, with ctx giving a root div, canvas(), THREE, beats, img() and json(). render.mjs serves the folder, steps window.render(t) in headless Chromium, pipes JPEG frames to ffmpeg and mixes the music bed (segments, dB level keyframes, ducking) and voice clips, with stills and audio-only modes. A live mode plays the same scenes in the browser against the soundtrack.",
+   "techniques": [
+    "scene module contract",
+    "timeline JSON",
+    "beat-synced cuts",
+    "transitions between shots",
+    "landscape and portrait (9:16) timelines",
+    "Playwright frame stepping",
+    "image2pipe to ffmpeg",
+    "ffmpeg audio automation",
+    "SwiftShader"
+   ],
+   "reuse": "Write scenes/<id>.js exporting meta and create(ctx); list shots in a timeline JSON; node production/render.mjs out.mp4 [--from --to --fps --draft --stills]. render.mjs is a reusable recorder for any page exposing window.render(t) and a [data-ready] flag.",
+   "fits": [
+    "video recording",
+    "title cards",
+    "map"
+   ],
+   "lines": 420,
+   "licence": "no LICENSE file in repo (headers say adapted from Apache-2.0 sources; vendored three.js has its LICENSE.txt)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "production",
+    "page": "reel/index.html?t=3",
+    "wait_ms": 8000,
+    "notes": "needs timeline.json, vendor three and media captures/music (media are outside git); ?t= freezes, ?play=1 plays, ?shot=<id>. site/drafts/live/reel is an identical copy plus vertical.html"
+   }
+  },
+  {
+   "id": "promptugal-ident-europe-dots",
+   "title": "Cold-open ident: night Europe of dots to Portugal",
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "commit": "ac098f77b210ceb4f0b7558d70108c87a1a1d560",
+   "paths": [
+    "production/reel/scenes/ident.js",
+    "production/reel/lib/ident-coast.js",
+    "site/drafts/live/reel/scenes/ident.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "ctx.THREE from the reel compositor (vendored ES module)",
+   "what": "A 7 s ident on the music beat: a dark Europe of dots with a ground shader, a gold light on Portugal breathing on each beat, the camera falling south-west to Portugal, a pen of light drawing the coast and lighting 17 Algarve places as dawn rises, then a 2D wordmark and tagline. Adapted from the Studio's dc1-europe-2 and newsreel-ident-a (Apache-2.0) with Natural Earth coast data.",
+   "techniques": [
+    "dotted coastline points",
+    "ground ShaderMaterial",
+    "beat-synced pulses",
+    "camera fall",
+    "pen-of-light line reveal",
+    "night-to-dawn colour grade",
+    "seeded, deterministic"
+   ],
+   "reuse": "A reel scene: create(ctx) -> render(t). Swap COAST/geo data and the place list to fly to another country; beats come from ctx.beats.",
+   "fits": [
+    "map",
+    "title cards",
+    "backgrounds"
+   ],
+   "lines": 295,
+   "licence": "no LICENSE file in repo (header cites Apache-2.0 origin)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "production",
+    "page": "reel/index.html?shot=s01-ident",
+    "wait_ms": 8000,
+    "notes": "needs the compositor's timeline and vendored three from git; shot id taken from the header comment"
+   }
+  },
+  {
+   "id": "promptugal-weather-portugal-slab",
+   "title": "Weather world: Portugal as a 3D land slab with pins and bars",
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "commit": "ac098f77b210ceb4f0b7558d70108c87a1a1d560",
+   "paths": [
+    "production/reel/lib/weather-world.js",
+    "production/reel/scenes/weather-map.js",
+    "production/reel/scenes/weather-pt.js",
+    "production/reel/lib/weather-pt-portrait.js"
+   ],
+   "kind": "three.js",
+   "three_version": "0.187.0",
+   "loads_from": "ctx.THREE from the reel compositor (vendored ES module)",
+   "what": "A shared transparent world for two weather scenes: Portugal extruded as a land slab from a 1:50m outline beside a hazed Spain, a soft sea fading to transparent, a low warm sun and real shadow. weather-pt raises one bar per district capital from a dated IPMA snapshot; weather-map glides to the Algarve and lights 17 place pins with names. Adapted from Site__Agent__Studio newsreel-weather-pt (Apache-2.0).",
+   "techniques": [
+    "extruded geography",
+    "lon/lat projection helpers",
+    "projected HTML/2D labels from 3D pins",
+    "bars rising on beats",
+    "alpha renderer over backdrop",
+    "shadows",
+    "portrait variant"
+   ],
+   "reuse": "Import mx/mz/SLAB and the world builder from lib/weather-world.js; feed another outline JSON and point list. Values come from a snapshot JSON, so swapping data needs no code change.",
+   "fits": [
+    "map",
+    "data viz"
+   ],
+   "lines": 370,
+   "licence": "no LICENSE file in repo (header cites Apache-2.0 origin; Natural Earth public domain, world-atlas ISC)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "production",
+    "page": "reel/index.html?t=40",
+    "wait_ms": 8000,
+    "notes": "exact shot times unclear; use ?shot=<id> from timeline.json; needs weather-map-pt50.json and data snapshot from git"
+   }
+  },
+  {
+   "id": "promptugal-paper-backdrop-shader",
+   "title": "Warm paper backdrop fragment shader",
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "commit": "ac098f77b210ceb4f0b7558d70108c87a1a1d560",
+   "paths": [
+    "production/reel/lib/backdrop.js",
+    "site/drafts/live/reel/lib/backdrop.js"
+   ],
+   "kind": "raw WebGL",
+   "three_version": "",
+   "loads_from": "no libraries",
+   "what": "A 30-line raw WebGL full-screen fragment shader drawn under every shot of the reel: warm paper, two slow drifting sunlight pools, faint fbm contour lines of shifting relief, vignette and fine grain. A pure function of t.",
+   "techniques": [
+    "full-screen triangle",
+    "value noise fbm",
+    "contour lines via fract",
+    "vignette",
+    "film grain",
+    "preserveDrawingBuffer"
+   ],
+   "reuse": "const draw = backdrop(canvas); draw(t) each frame. Change the paper/sun/ochre/ink vec3 constants for another palette.",
+   "fits": [
+    "backgrounds",
+    "title cards"
+   ],
+   "lines": 30,
+   "licence": "no LICENSE file in repo",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "production/reel",
+    "page": "index.html",
+    "wait_ms": 4000,
+    "notes": "not standalone: an ES module used by reel.js; easy to host in a one-canvas page"
+   }
+  },
+  {
+   "id": "estate-debrief-player2",
+   "title": "Productions player2: WebGL particle shapes, captions, MediaRecorder",
+   "repo": "SovereignWebsite/AgileCell__Video__Estate-Debrief",
+   "commit": "8b7b01c16cec1107d1c30d544196faec4c610d2b",
+   "paths": [
+    "tools/film/assets/player2.js",
+    "tools/film/shell.html",
+    "tools/render-mp4.mjs",
+    "tools/build-film.mjs",
+    "site/video/v0.17/assets/player2.js"
+   ],
+   "kind": "raw WebGL",
+   "three_version": "0.187.0 (optional, only if a film sets three: true; not vendored in this repo)",
+   "loads_from": "no libraries by default; would import ./vendor/three-0.187.0/three.module.min.js if a film asks",
+   "what": "The productions player copied from Site__Agent__Studio (commit 3ace7da) with a navy theme: plain WebGL draws 7,000 seeded particles that settle into a shape per scene (swirl, spine, ring, constellation, streams, bars, page, galaxy of suns and planets) over a gradient background, with a 2D text layer uploaded as a texture, a voice track, timed captions, themes (navy, ink, paper, space), a MediaRecorder capture button and a teleprompter experiment. Scenes from lab/<id>/scene.js can replace the particles with 2D components. tools/render-mp4.mjs serves site/, steps the player's go(t) and pipes canvas screenshots to ffmpeg with optional voice clips.",
+   "techniques": [
+    "raw WebGL point sprites",
+    "seeded particle layouts",
+    "text layer as texture",
+    "MediaRecorder canvas capture",
+    "captions",
+    "Playwright go(t) stepping",
+    "ffmpeg image2pipe",
+    "WEBGL_lose_context cleanup"
+   ],
+   "reuse": "A film is scenes.json (kind, shape, seconds, text fields, audio) plus optional lab scene modules; the page needs section[data-player][data-src] and a .stage canvas. node tools/render-mp4.mjs v0.17 --audio renders a built version. The same file is copied unchanged into all 17 site/video/v0.x versions (identical md5).",
+   "fits": [
+    "title cards",
+    "data viz",
+    "backgrounds",
+    "video recording"
+   ],
+   "lines": 410,
+   "licence": "no LICENSE file in repo (header says Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "video/v0.17/index.html",
+    "wait_ms": 6000,
+    "notes": "needs scenes.json and estate.json from git (json not in sparse clone); press Play or call document.querySelector('[data-player]').__player.go(t)"
+   }
+  },
+  {
+   "id": "estate-debrief-living-map",
+   "title": "Estate debrief scene kit and living map of accounts, agents, cells",
+   "repo": "SovereignWebsite/AgileCell__Video__Estate-Debrief",
+   "commit": "8b7b01c16cec1107d1c30d544196faec4c610d2b",
+   "paths": [
+    "tools/film/lab/ed-map/layout.js",
+    "tools/film/lab/ed-kit/kit.js",
+    "tools/film/lab/ed-kit/objects.js",
+    "tools/film/lab/ed-kit/asks.js",
+    "tools/film/lab/ed2-estate/scene.js",
+    "tools/film/lab/ed2-pulse/scene.js",
+    "tools/film/lab/ed-agents/scene.js",
+    "tools/film/lab/ed-cells/scene.js",
+    "tools/film/lab/ed-accounts/scene.js",
+    "tools/film/lab/ed-activity/scene.js"
+   ],
+   "kind": "canvas 2D",
+   "three_version": "",
+   "loads_from": "no libraries; reads estate.json beside the version",
+   "what": "F-0021 relevant. Canvas 2D scene components for the estate debrief film, every figure read from estate.json: a living map (account regions sized by agents, agent lights, cell hexagon clusters, repository dust gathering by kind, ask anchors, wake-schedule clocks), a commit heartbeat over the faint map, agents by family as bars, cells by phase, an accounts table, a week of activity, and asks drawn as a fork from the ask to outcome cards with code-drawn objects. About 26 scenes in tools/film/lab (ed-* and ed2-*).",
+   "techniques": [
+    "pure function of t",
+    "data-driven layout",
+    "hexagon packing",
+    "layered reveals",
+    "landscape and portrait layouts",
+    "code-drawn objects with lighting and contact shadows",
+    "text fitting at a floor size"
+   ],
+   "reuse": "Each scene is create({ canvas }) -> { render(t, W, H), dispose() } built with component() from ed-kit/kit.js; layout(D, F) and drawMap(c, F, L, t, opts) in ed-map/layout.js take an estate.json shape (accounts, agents, cells, repos, asks) and can be lifted for any agent estate map. tools/film/preview.mjs renders stills of a component.",
+   "fits": [
+    "agents/graph",
+    "data viz",
+    "factory"
+   ],
+   "lines": 1900,
+   "licence": "no LICENSE file in repo (headers say Apache-2.0)",
+   "consent": "none noted",
+   "render": {
+    "serve_root": "site",
+    "page": "video/v0.17/index.html",
+    "wait_ms": 6000,
+    "notes": "scenes play inside player2; needs estate.json and scenes.json from git; ed2-estate is the map scene"
+   },
+   "shot": "shots/estate-debrief-living-map.jpg",
+   "f0021": true
+  }
+ ],
+ "minor": [
+  {
+   "repo": "many (IaC gate template and its copies: Vault, Perspace, 33n-Ventures, Algarve-Evolution, Sotavento)",
+   "path": "site/open.js",
+   "note": "canvas 2D only to downscale an image before upload (IaC seed/gate-template)"
+  },
+  {
+   "repo": "SGit-AI newsroom family (Newsroom, Startups, Oct PHP sites)",
+   "path": "assets/feedback/pane.js, assets/components/sg-feedback/sg-feedback.js",
+   "note": "canvas 2D for feedback screenshots and image capture"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Newsroom",
+   "path": "assets/reader/anim.js",
+   "note": "canvas 2D to read an image's first frame"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Store",
+   "path": "tools/shoot_v3.mjs",
+   "note": "canvas 2D in a screenshot tool"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Provider__Mistral",
+   "path": "site/studio/merge/merge.js, site/promptugal/lib/qrkey.js",
+   "note": "canvas 2D image merge and QR"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Car-Buyer, Site__Tool__Streaming, Site__Artist__Grace-Farrell, Site__Founder__Kate-Curtis-Evans",
+   "path": "various",
+   "note": "canvas 2D image resize and QR images"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Web-Summit",
+   "path": "assets/stickers-vote.js, assets/feedback.js",
+   "note": "canvas 2D confetti and feedback capture"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "path": "site/products/index.html and site/designs/2..5/products/index.html",
+   "note": "scan hit with no flags; no canvas or WebGL found by grep"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Ruv",
+   "path": "site/assets/maps.js",
+   "note": "Wardley maps drawn as inline SVG from data/maps.json, themed; not canvas"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Huggingface__Pybot",
+   "path": "site/try/pyodide/pyodide.asm.js",
+   "note": "vendored Pyodide runtime; WebGL and canvas hits are Emscripten glue, not our drawing"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "path": "site/app/app.js (copy at crm/site/app.js)",
+   "note": "canvas 2D only to rescale images for jsQR decoding and to compose a PNG; commit df1c97d76fb9029313bf9bbee662d0acb80496ed"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "path": "site/app/feedback.mjs (copy at crm/site/feedback.mjs)",
+   "note": "canvas 2D to draw a screenshot bitmap; commit df1c97d76fb9029313bf9bbee662d0acb80496ed"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Storyboards",
+   "path": "lab/pixel-pack/index.html (copy at www/lab/pixel-pack/index.html)",
+   "note": "16x24 pixel sprites of the lab cast drawn from text grids on canvas 2D, with walk frames; small but a fun sprite pattern; commit 015d7741807eb11e2189b748c4693f8dbace1442"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Storyboards",
+   "path": "lab/room/index.html (copy at www/lab/room/index.html)",
+   "note": "kaplay 3001.0.19 game room; canvas 2D only to rasterise SVG characters into sprites; commit 015d7741807eb11e2189b748c4693f8dbace1442"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Storyboards__API",
+   "path": "src/export.js (copy at v0/v0.1/v0.1.0/export.js)",
+   "note": "SVG storyboard to PNG via canvas 2D; commit 0a3012ea01cf1192c9d1e653bc4ddadfcde85dd2"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Organisation__Chiswick-Cheese-Market",
+   "path": "site/open.js, site/send/send.js, site/send/edit/pane.js",
+   "note": "canvas 2D to shrink photos to JPEG and read QR codes; same helper family as Site__Agent__Sites send.js; commit de2aa0d9ee7834cbb09b22feed297e37cfcf6f95"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__PKI",
+   "path": "assets/people/ui.js, assets/people/qrimage.js, assets/people/pages/account.js",
+   "note": "canvas 2D for QR images and image reading; commit ba96c2d90881e1b97b2b450e1481d38503cded49"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Sites",
+   "path": "site/request/request.js, site/send/send.js",
+   "note": "canvas 2D to shrink photos (max 1600 px JPEG) and decode QR with BarcodeDetector or jsQR; commit 0eeb42963e75abfece33739702d7b33b64019d5e"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Design",
+   "path": "tools/chooser-check.js",
+   "note": "Playwright check that compares live page screenshots with card images at 120x80 via canvas 2D pixel diff; commit 3628b7a325777512c70bdf16e4717d7c1fdaf443"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "path": "site/blocks/feedback/feedback.js (copy blocks/feedback/feedback.js)",
+   "note": "Canvas 2D only to read and draw QR codes for enrolling a browser key and signing feedback sent as GitHub issues; vendors jsQR 1.4.0 and qrcode-generator 2.0.4"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+   "path": "site/v/v0.12-34791153/player/enrol.js (copy tools/enrol.js)",
+   "note": "Browser key enrolment and approval panel; canvas used only for QR codes"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+   "path": "site/v/v0.12-34791153/player/record-send.js, sgsend.js",
+   "note": "Sends a recording made by player2's MediaRecorder button with SG/Send, encrypted in the browser; no drawing"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+   "path": "site/v/v0.12-34791153/player/touch.js",
+   "note": "Full-screen touch gestures (double tap, swipes) driving player2 through its buttons"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "path": "site/lab/newsreel-desk/",
+   "note": "Only fonts are present in the tree; no scene code at this commit"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "path": "productions/streaming-tonight/film/film.js",
+   "note": "Canvas 2D 9:16 player (bg, fx and grain canvases) over captured screenshots of a streaming data page; capture.js takes Playwright screenshots recording only clip rectangles; export.js records it."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "path": "productions/padel-stream-ad/film/film.js",
+   "note": "Canvas 2D court drawing and player over blurred screenshots of a public padel streaming page (capture.js blurs every video frame and thumbnail); same export.js pattern as streaming-tonight."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "path": "productions/composer-promo/film/film.js",
+   "note": "F-0022 canvas 2D promo: a gold five-line staff moving with per-frame audio bands (audio-a.js/audio-b.js from analyse.py), notes rising on onsets; audio-reactive technique worth a look; export.cjs cuts the track under it."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "path": "production/reel/scenes/endcard.js",
+   "note": "Canvas 2D azulejo tile wave that flips on beats, then clears to a paper end card; procedural tile pattern, no flashing."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "path": "production/reel/scenes/{showcase,montage,page,fact-chain,ask,sources,finale,clip}.js",
+   "note": "Canvas 2D/HTML reel scenes framing real site captures on cards, a fact-to-source line motion graphic, and finale; depend on captures outside git."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "path": "shorts/screen.mjs",
+   "note": "Writes PNG frames at 30 fps of a drifting wordmark on a navy dotted screen for a studio monitor in the Shorts; shorts/build.mjs composes HTML layers with ffmpeg."
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Video__Padel-Plays",
+   "path": "site/film/make/frame.js",
+   "note": "Canvas 2D padel plays film: frame as a pure function of t on the vendored Padel Studio renderer (vendor/padel.js, padel-play/1 notation), landscape and portrait; make/render.mjs steps it in Chromium to ffmpeg."
+  }
+ ],
+ "observations": {
+  "mine.json": "",
+  "sites.json": "F-0021 relevant: aws-sequence-stage (actors as cards, messages as flying packets, data-driven; the best direct fit), aws-token-gate-scene, ruv-hive-3d (queen, worker rings, message pulses), ruv-city-of-vaults (roles as streets, a factory-like city of agent work), ruv-studio-2d-versions (v2 messages in flight), f0016-three-agents-one-vault (agents sharing a vault). three.js versions: 0.187.0 is the common one (CDN, AWS vendored min build, Padel reels assembled locally; the reel manifest's SHA-256 for three.core.js and three.module.js match the CDN copy exactly); Ruv alone uses the old global build r128. The CDN serves only three.module.js, three.core.js, GLTFLoader, BufferGeometryUtils and SkeletonUtils for 0.187.0: pages that need SVGLoader or RoomEnvironment (the Padel reel) or the .min.js build (AWS lab, Padel__Richard reel) cannot switch to it unchanged. Duplication: the 'video as code' pattern (go(t) or render(t) pure frame function, body[data-ready], Playwright frame capture piped to ffmpeg) appears in Padel reel render.js, Padel__Richard tools/reel/render.js, AWS lab harness, Factory F-0004 render-video.js and Ruv clock.js; a shared scene contract plus Ruv's virtual clock plus one render script would be the best shared-library candidate. player3.js and harness.js in Site__Agent__AWS are copies from Site__Agent__Studio; prefer the originals. Two raw WebGL padel courts exist independently (Padel court3d.js with full geometry, Padel__Dima court.js line-and-points background). Many pieces are not standalone from the sparse clone because their JSON data, fonts, images and vendored three files are not checked out (and the Padel reel assets are not in git at all). No repo except SGit-AI__Website__Ruv has a LICENSE file.",
+  "video-a.json": "All three repos share one scene component contract (meta plus create({canvas, THREE, reduced}) -> {render(t,w,h), dispose()} with render a pure function of t), descended from Site__Agent__Studio's productions lab; that contract plus player2.js plus tools/render.js is the best candidate for a shared library. Recording: tools/render.js (SSC-Folk-Heritage) is the reusable recorder: Playwright steps player.go(t) frame by frame (a virtual clock), grabs canvas JPEGs and pipes them to ffmpeg with the voice placed by adelay; player2.js also has an in-browser MediaRecorder capture (captureStream(30)). No WebCodecs use found. Duplication: blocks/scenes/* and site/lab/* are byte-identical, film/scenes/ssc-* equal site/lab/ssc-*, Sovereign-Creation film/scenes/* equal site/v/v0.12-34791153/lab/*, tw-two/kit.js and tw-close/kit.js are identical, and player2.js exists in two slightly diverged copies (the Sovereign-Creation one is newer: paper theme, shade toggle). Most scenes are Canvas 2D drawn into a CanvasTexture on an orthographic quad, so three.js is used as a compositor; the real shader work is in ssc-graph, ssc-bena, ssc-fields, ssc-open, ssc3-river, the mk-* scenes and the dd-* scenes. F-0021 relevant: ssc-research-graph-scene (graph with shaped nodes and drawn edges, plus a pure seeded force layout), mk-making-of-cell-scenes (agent cell constellation, messages as light between agents, helper agents), tw-two-teams-agent-kit-and-scenes (conductor and eighteen agent lights, a week of work passing between person and agents, signed commits and an approval gate), sc-kit-sovereign-creation-scenes (agent lights, key cards, commit chips, gate: the original object kit), ssc-graph-explorer-svg (graph, SVG), and dd-aws-debrief-scenes (messages as envelopes through doors). None of the scenes runs standalone from these sparse clones: JSON files (scenes.json, catalogue.json, graph.json) are excluded, and AWS-Debrief-01 has no harness or three.js at all, so rendering needs a small wrapper page that imports a scene module and the vendored three 0.187.0 and calls create/render. No repo has a root LICENSE file; file headers state Apache-2.0.",
+  "video-b.json": "F-0021 relevant: black-hat-now-agent-galaxy (three.js r128 points galaxy of 819 agent names regrouping into kinds, cells, seats), factory-city-agents-viz (isometric city of agents, commits as sparks, Factory handovers as arcs, request board), black-hat-clip-engine-2d (the clip engine used for the F-0021 Black Hat clips, with agent/graph/cell icons), and estate-debrief-living-map (accounts, agents, cells, repos map). four-modes-one-vault-set draws agent modes as stations with a person carrying handoffs, loosely relevant. Recorders: there are five variants of the same idea (Playwright steps a deterministic seek/render/go(t), screenshots, ffmpeg): Workshop black-hat export.cjs (parallel jobs, the simplest generic one) plus mux.sh for ducked narration and music; PrompTugal production/render.mjs (richest: built-in static server, timeline audio mix with level keyframes, stills, audio-only); Estate-Debrief tools/render-mp4.mjs; Padel-Plays make/render.mjs; and the virtual-clock recorder (vt.js + record.js) for rAF-driven pages that have no seek(t). A shared library candidate is one recorder taking either seek(t) or vt.js stepping, with mux.sh's audio. Duplication: player2.js is copied unchanged into 18 places in Estate-Debrief (tools plus 17 site/video versions), and lab/ed-kit and ed-map are copied per version (kit.js and layout.js vary by version); PrompTugal site/drafts/live/reel duplicates production/reel. Both Workshop three.js films vendor the same 603 KB three.min.js r128 (UMD), while PrompTugal vendors three 0.187.0 as an ES module. The sparse clones lack vendor three, json data and .cjs/.sh files, so render checks need the full checkout. None of the four repos has a LICENSE file, though several headers state Apache-2.0."
+ }
+}

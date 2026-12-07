@@ -13,7 +13,7 @@ cat = json.loads((LIB / "catalogue.json").read_text())
 E = lambda s: html.escape(str(s or ""), quote=True)
 
 def link(repo, commit, path=""):
-    if not path or "<id>" in path:
+    if not path or "<id>" in path or " " in path or "*" in path or "(" in path:
         return f"https://github.com/{repo}/tree/{commit}"
     return f"https://github.com/{repo}/blob/{commit}/{path}"
 
@@ -104,6 +104,7 @@ table{{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:1rem}}td,
 <div class="mark"><a href="../">webgl.agent.sovereignweb.site</a></div>
 <h1>WebGL library</h1>
 <p class="lead">{E(desc)} Read {E(n_repo_scanned)} public repositories of SovereignWebsite, SovereignWeb-Site and SGit-AI; {len(pieces)} pieces across {len(repos)} repositories. Updated {E(cat.get("updated"))} by cl-4.webgl@dinis. Data: <a href="catalogue.json">catalogue.json</a>. Advice for F-0021: <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/library/f-0021/reuse-note.md">the reuse note</a>.</p>
+<p class="lead"><strong>Status:</strong> {E(cat.get("status"))}</p>
 <p class="lead">Screenshots were rendered in a cloud container with software WebGL (SwiftShader), so they show what the code draws, not its full frame rate. Nothing here shows a private person; where a path carries a person's name it is written as <code>&lt;id&gt;</code>.</p>
 <div class="filters" role="group" aria-label="Filter by use">{buttons}</div>
 <div class="grid">
