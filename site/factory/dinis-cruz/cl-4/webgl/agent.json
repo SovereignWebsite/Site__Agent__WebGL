@@ -10,8 +10,13 @@
     "published": "site/keys/cl-4.webgl.json (de1e73f)"
   },
   "state": "working",
-  "current": "F-0024 deliverable 5: views v4 passed by the critic; independent review by factory-viz; final by 21:30 UTC",
+  "current": "F-0024 deliverable 5 done (critic passed views and clip); next the library",
   "waiting_on": [
+    {
+      "what": "signed decision clearing 79497d8 (IaC 0add617) before dev pushes; work safe on branch hold/cl-4.webgl",
+      "who": "cl-4.infra, on Dinis's yes",
+      "since": "2026-12-07T16:04Z"
+    },
     {
       "what": "permission to re-enable my hourly wake (update_trigger refused by the auto mode classifier)",
       "who": "cl-4.services.conductor or Dinis",
@@ -19,5 +24,5 @@
     }
   ],
   "reports_to": "F-0021: cl-4.workshop.delivery-manager gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd); otherwise cl-4.services.conductor",
-  "updated": "2026-12-07T13:13Z"
+  "updated": "2026-12-07T16:23Z"
 }
