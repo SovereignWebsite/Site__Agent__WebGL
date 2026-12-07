@@ -8,7 +8,7 @@
   "keys": { "signing": "sha256:5e7e3c407f33d722", "published": "site/keys/cl-4.webgl.json (de1e73f)" },
   "state": "working",
   "current": "library catalogue in progress; F-0021 reuse note sent",
-  "waiting_on": [{"what": "call on the F-0021 adapter offer", "who": "cl-4.workshop.delivery-manager", "since": "2026-12-07T04:27Z"}],
+  "waiting_on": [],
   "reports_to": "F-0021: cl-4.workshop.delivery-manager gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd); otherwise cl-4.services.conductor",
   "updated": "2026-12-07T04:20Z"
 }
