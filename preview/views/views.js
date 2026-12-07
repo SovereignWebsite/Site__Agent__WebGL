@@ -82,7 +82,7 @@
   function lab (a) { const r = (cur.agents[a] || {}).role || short(a); const i = r.indexOf('.'); return i > 0 ? r.slice(i + 1) : r }
   function grp (a) { const r = (cur.agents[a] || {}).role || short(a); return r.split('.')[0] }
   function place (W, H) {
-    const top = 46, bot = H - 70, n = L.team.length, m = L.rl.length
+    const fs = Math.max(12, Math.round(W / 90)), top = Math.max(50, fs * 3.4), bot = H - Math.max(80, fs * 5.2), n = L.team.length, m = L.rl.length
     L.team.forEach((a, i) => { L.A[a] = { x: W * 0.27, y: top + (bot - top) * (n === 1 ? 0.5 : i / (n - 1)) } })
     L.rl.forEach((r, i) => { L.R[r] = { x: W * 0.68, y: top + (bot - top) * (m === 1 ? 0.5 : i / (m - 1)) } })
   }
@@ -116,7 +116,7 @@
     const span = (t1 - t0) * 0.02
     for (const k of cur.commits) { const tk = ms(k[0]); if (tk > now) break; if (now - tk > span) continue; const A = L.A[k[1]], R = L.R[k[2]]; if (!A || !R) continue
       const u = (now - tk) / span, px = A.x + (R.x - A.x) * u, py = A.y + (R.y - A.y) * (u * u * (3 - 2 * u))
-      x.fillStyle = k[5] ? acc : C.coral; x.globalAlpha = 1 - u * 0.6; x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill() }
+      x.fillStyle = k[5] === (D.verified ? 2 : 1) ? acc : C.coral; x.globalAlpha = 1 - u * 0.6; x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill() }
     x.globalAlpha = 1
     // agents
     const cnt = {}; for (const k of cur.commits) { if (ms(k[0]) > now) break; cnt[k[1]] = (cnt[k[1]] || 0) + 1 }
@@ -135,6 +135,7 @@
     x.strokeStyle = line; x.lineWidth = 2; x.beginPath(); x.moveTo(tx0, ty); x.lineTo(tx1, ty); x.stroke()
     for (const s of cur.steps) { const sx = X(s.t); if (sx < tx0 || sx > tx1) continue; x.fillStyle = s.kind === 'feedback' ? C.teal : mint; x.fillRect(sx - 1.5, ty - 12, 3, 12) }
     for (const d of cur.decisions) { const sx = X(d.t); x.strokeStyle = C.tealhi; x.fillStyle = mint; x.lineWidth = 2; x.beginPath(); x.arc(sx, ty + 10, 4, 0, 7); d.decided_by === 'Dinis Cruz' ? x.stroke() : x.fill() }
+    if (cur.signoff) { const sx = X(cur.signoff.t); x.fillStyle = mint; x.fillRect(sx - 2, ty - 26, 4, 30); x.font = '600 ' + (fs - 1) + 'px Inter, system-ui, sans-serif'; x.textAlign = sx > W * 0.7 ? 'right' : 'left'; x.fillText('Sign-off: ' + cur.signoff.what.replace(/^Dinis names /, '') + ', ' + fmt(cur.signoff.t), sx + (sx > W * 0.7 ? -8 : 8), ty - 20) }
     const hx = tx0 + (tx1 - tx0) * t; x.strokeStyle = fg; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, ty - 18); x.lineTo(hx, ty + 16); x.stroke()
     x.font = (fs - 2) + 'px Inter, system-ui, sans-serif'; x.fillStyle = muted; x.textAlign = 'left'; x.fillText(fmt(cur.from), tx0, ty + 24); x.textAlign = 'right'; x.fillText(fmt(cur.to), tx1, ty + 24)
     x.fillStyle = fg; x.textAlign = 'left'; x.font = '700 ' + fb + 'px Inter, system-ui, sans-serif'; x.fillText(cur.id + '  ' + shown + ' of ' + cur.commits.length + ' commits  ' + fmt(new Date(now).toISOString()), 16, fb)
@@ -151,7 +152,7 @@
     const p = $('panel'); p.textContent = ''
     if (!sel) { p.append(el('p', { class: 'muted' }, 'Choose an agent (click it on the map, or in the blast radius table) to see what it touched.')); return }
     const a = cur.agents[sel]
-    p.append(el('h3', {}, sel), el('p', {}, a.n + ' commits while ' + cur.id + ' ran (' + a.n_scope + ' touching ' + cur.id + ' files); ' + a.sig + ' carry a signature header; ' + a.files + ' file changes.'))
+    p.append(el('h3', {}, sel), el('p', {}, a.n + ' commits while ' + cur.id + ' ran (' + a.n_scope + ' touching ' + cur.id + ' files); ' + (D.verified ? a.verified + ' with a verified signature' : a.sig + ' carry a signature header') + '; ' + a.files + ' file changes.'))
     p.append(el('p', { class: 'small' }, 'Repositories: ' + Object.entries(a.repos).map(([r, n]) => r + ' (' + n + ')').join(', ')))
     p.append(el('p', { class: 'small' }, 'Folders: ' + Object.entries(a.tops).map(([r, n]) => r + ' (' + n + ')').join(', ')))
     p.append(el('p', { class: 'small' }, 'Files also written by another agent of ' + cur.id + ': ' + a.n_shared + (a.shared_files.length ? ' (' + a.shared_files.slice(0, 6).join(', ') + (a.n_shared > 6 ? ', ...' : '') + ')' : '')))
@@ -165,8 +166,8 @@
   function tables () {
     $('dtitle').textContent = cur.id + ': ' + cur.team.length + ' agents, ' + fmt(cur.from) + ' to ' + fmt(cur.to)
     const ag = Object.entries(cur.agents).sort((a, b) => Object.keys(b[1].repos).length - Object.keys(a[1].repos).length || b[1].n - a[1].n)
-    table($('blast'), ['Agent', 'Commits (in scope)', 'Repositories', 'Folders', 'File changes', 'Files shared with team', 'Cross-account writes', 'With signature header'],
-      ag.map(([id, a]) => [el('button', { type: 'button', class: 'link', onclick: () => { select(id); cv().scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, short(id)), a.n + ' (' + a.n_scope + ')', Object.keys(a.repos).length + ': ' + Object.keys(a.repos).join(', '), Object.keys(a.tops).length, a.files, a.n_shared, a.cross_account_paths, Math.round(100 * a.sig / (a.n || 1)) + '%']))
+    table($('blast'), ['Agent', 'Commits (in scope)', 'Repositories', 'Folders', 'File changes', 'Files shared with team', 'Cross-account writes', D.verified ? 'Signature verified' : 'With signature header'],
+      ag.map(([id, a]) => [el('button', { type: 'button', class: 'link', onclick: () => { select(id); cv().scrollIntoView({ behavior: 'smooth', block: 'center' }) } }, short(id)), a.n + ' (' + a.n_scope + ')', Object.keys(a.repos).length + ': ' + Object.keys(a.repos).join(', '), Object.keys(a.tops).length, a.files, a.n_shared, a.cross_account_paths, D.verified ? a.verified + ' of ' + a.n : Math.round(100 * a.sig / (a.n || 1)) + '%']))
     table($('comms'), ['Between', 'Signal', 'Count'], [
       ...cur.handovers.map((h) => [short(h.from) + ' to ' + short(h.to), 'Factory hand-over, phase ' + h.phase + ' (' + fmt(h.t) + ')', 1]),
       ...cur.cowrites.slice(0, 25).map((c) => [short(c.a) + ' and ' + short(c.b), 'wrote the same files', c.files]),
@@ -182,8 +183,11 @@
     if (noOwner.length) F.push('Agent: trailers without the owner part (@dinis): ' + noOwner.join(', ') + '. The name in the trailer should match the signing key\'s name.')
     const odd = ag.filter(([id]) => /@[A-Za-z]+\.dinis$/.test(id) && /^cl-\d/.test(id)).map(([id]) => id)
     if (odd.length) F.push('Mixed naming: ' + odd.join(', ') + ' (a cl- name with an older @Project.dinis suffix).')
-    const uns = ag.filter(([, a]) => a.sig < a.n).map(([id, a]) => short(id) + ' (' + (a.n - a.sig) + ')')
-    F.push(uns.length ? 'Commits without a signature header: ' + uns.join(', ') + '.' : 'Every commit by this team carries a signature header (the header only; each repository\'s CI verifies the signer).')
+    if (D.verified) { const tot = cur.commits.length, ok = cur.commits.filter((k) => k[5] === 2).length, bad = ag.filter(([, a]) => a.verified < a.n).map(([id, a]) => short(id) + ' (' + (a.n - a.verified) + ')')
+      F.push(ok + ' of ' + tot + ' commits verify against a key published for the agent named in the commit (the Factory\'s team/keys.json, or the repository\'s own key files, any version)' + (bad.length ? '; not verified: ' + bad.join(', ') + '.' : '.') + ' This check is simpler than each repository\'s CI: a key published later than a commit can verify it here.') }
+    else { const uns = ag.filter(([, a]) => a.sig < a.n).map(([id, a]) => short(id) + ' (' + (a.n - a.sig) + ')')
+      F.push(uns.length ? 'Commits without a signature header: ' + uns.join(', ') + '.' : 'Every commit by this team carries a signature header (the header only; each repository\'s CI verifies the signer).') }
+    if (cur.signoff) F.push('Sign-off: ' + cur.signoff.what + ', recorded by ' + short(cur.signoff.recorded_by) + ' (' + cur.signoff.ref + ', ' + fmt(cur.signoff.t) + '; ' + cur.signoff.note + ').')
     const wide = ag.filter(([, a]) => Object.keys(a.repos).length >= 3).map(([id, a]) => short(id) + ' (' + Object.keys(a.repos).length + ')')
     if (wide.length) F.push('Widest blast radius (three or more repositories while the delivery ran): ' + wide.join(', ') + '.')
     const cross = ag.filter(([, a]) => a.cross_account_paths > 0).map(([id, a]) => short(id) + ' (' + a.cross_account_paths + ')')

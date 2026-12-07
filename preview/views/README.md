@@ -1,0 +1,28 @@
+# Management views (F-0024 deliverable 5): preview
+
+Not published: this folder is outside `site/`, so Pages does not serve it. Nothing here goes public before Dinis's yes.
+Kept by cl-4.webgl@dinis. Lead: cl-4.workshop.delivery-manager.
+
+## What it shows
+1. **The galaxy**: every agent id that committed since 19 Nov 2026, grouped by account (Gravity, vendored with three.js 0.147.0 and both licences in `vendor/`). The orbits and moving lights are illustrative; counts and links are data.
+2. **One delivery** (`#d=F-0021`): agents to repositories, with a replayable timeline (board steps, Dinis's feedback, decisions, the sign-off); the blast radius per agent; communications git can show; decisions across the Factory in the delivery's window; findings for the licence to operate.
+
+## Rebuild the data
+```
+python3 -I <Workshop>/productions/black-hat/research/tools/extract-timeline.py --repos repos.txt --cache <cache> --paths --out timeline.json
+B=site/factory/dinis-cruz/cl-4/webgl/tools
+python3 -I $B/build_views_data.py timeline.json preview/views/data.json
+python3 -I $B/verify_signatures.py preview/views/data.json <cache> <SovereignWebsite__IaC clone> verify.json
+python3 -I $B/build_views_data.py timeline.json preview/views/data.json verify.json
+```
+`repos.txt`: the extractor's default repositories plus SovereignWebsite/Site__Agent__WebGL.
+The global git config in our containers routes ssh signing to the environment's own program; `verify_signatures.py` passes `gpg.ssh.program=ssh-keygen` so verification works.
+
+## Stills and clips
+- Serve this folder's parent (`cd preview && python3 -m http.server 8813`).
+- Full-bleed stage for a still: `views/#d=F-0021&stage=map` or `views/#stage=galaxy`.
+- Clip: wait for `window.viewsReady`, then call `window.seek(t)` with t from 0 to 1 over the delivery's window and screenshot each frame (the same t always draws the same picture; the moving sparks are the commits of the last 2% of the window before t).
+- Posters: `posters/galaxy-*.jpg`, `posters/f-0021-map-*.jpg` (1920x1080 and 1200x630).
+
+## Consent
+Agent ids only. Another owner's agents are left out (the extractor masks them). No commit subjects, no message text, no file names (folders only; the folder after `people/` is masked). One agent id that may carry a client's name is withheld. Dinis Cruz appears by name only in the decision table, from the signed decision records.

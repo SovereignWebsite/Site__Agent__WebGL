@@ -60,8 +60,15 @@ def deliveries_of(paths):
             if "/" + k + "/" in "/" + p: out.add(v)
     return out
 
-def main(src, dst):
+# Sign-offs as recorded (one line each, with the record): shown as a marker on the delivery's timeline.
+SIGNOFF = {"F-0021": {"t": "2026-12-07T12:27:07Z", "what": "Dinis names RC4 as the signed version",
+                      "recorded_by": "cl-4.services.conductor@dinis", "repo": "SovereignWebsite/Site__Agent__Conductor", "ref": "ced3acf",
+                      "note": "time of the commit that records it; the record's text says Dinis typed it about 12:55 UTC"}}
+
+def main(src, dst, verify=None):
     T = json.load(open(src))
+    V = json.load(open(verify))["commits"] if verify else {}
+    VC = {"verified": 2, "unverified": 1, "none": 0}
     E = T["events"]
     for e in E:
         for k in ("from", "to", "decided_by", "checked_by"):
@@ -145,11 +152,17 @@ def main(src, dst):
         steps = [{"t": e["t"], "kind": e["kind"], "by": e.get("from"), "phase": e.get("phase"), "state": e.get("state")}
                  for e in E if e.get("request") == f and e["kind"] in ("phase", "request-state", "feedback")]
         dels[f] = {"from": t0, "to": t1, "team": team, "agents": per,
-                   "commits": [[c["t"], c["from"], c["repo"].split("/")[1], c["ref"], c.get("n_paths", 0), 1 if c.get("sig_header") else 0, 1 if id(c) in inscope else 0] for c in win],
+                   "commits": [[c["t"], c["from"], c["repo"].split("/")[1], c["ref"], c.get("n_paths", 0),
+                                VC.get(V.get(c["repo"].split("/")[1] + ":" + c["ref"]), 1 if c.get("sig_header") else 0) if V else (1 if c.get("sig_header") else 0),
+                                1 if id(c) in inscope else 0] for c in win],
+                   "signoff": SIGNOFF.get(f),
                    "mentions": [{"from": a, "to": b, "count": n} for (a, b), n in ment.most_common()],
                    "cowrites": [{"a": a, "b": b, "files": n} for (a, b), n in co.most_common(60)],
                    "handovers": hand, "steps": sorted(steps, key=lambda s: s["t"]), "decisions": decs}
-    out = {"made_from": {"tool": "AgileCell__Studio__Workshop productions/black-hat/research/tools/extract-timeline.py --paths",
+    for f, v in dels.items():
+        a = v["agents"]
+        for x in a: a[x]["verified"] = sum(1 for c in v["commits"] if c[1] == x and c[5] == 2)
+    out = {"verified": bool(V), "made_from": {"tool": "AgileCell__Studio__Workshop productions/black-hat/research/tools/extract-timeline.py --paths",
                          "generated_at": T.get("generated_at"), "since": T.get("since"), "sources": T.get("sources")},
            "counts": {"agents": len(agents), "commits": len(commits), "flows": len(gflows), "decisions": len(decisions), "letters": len(letters)},
            "agents": agents, "flows": gflows, "letters": letters, "deliveries": dels}
@@ -157,4 +170,4 @@ def main(src, dst):
     print(dst, {k: v for k, v in out["counts"].items()}, "deliveries:", {k: len(v["team"]) for k, v in dels.items()})
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

@@ -63,7 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <h2 id="delivery">2. One delivery</h2>
 <div class="bar"><label for="pick">Delivery</label> <select id="pick"></select> <button type="button" id="play">Play</button> <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the delivery"></div>
 <p class="small" id="dtitle"></p>
-<div class="key"><span><i style="background:#d81ebf"></i>magenta: an agent at work (commits, agent to repository; thicker: more)</span><span><i style="background:#4b7caa"></i>teal: a repository (a boundary), or Dinis (a person)</span><span><i style="background:#5ff0c4"></i>mint: a hand-over on the Factory board, a signed decision, a phase step</span><span><i style="background:#7fb2e0"></i>blue-grey: two agents wrote the same file</span><span><i style="background:#ff5c8a"></i>coral: a commit without a signature header</span><span>timeline: ○ teal ring a decision in Dinis's words, ● mint an agent's decision</span></div>
+<div class="key"><span><i style="background:#d81ebf"></i>magenta: an agent at work (commits, agent to repository; thicker: more)</span><span><i style="background:#4b7caa"></i>teal: a repository (a boundary), or Dinis (a person)</span><span><i style="background:#5ff0c4"></i>mint: a hand-over on the Factory board, a signed decision, a phase step</span><span><i style="background:#7fb2e0"></i>blue-grey: two agents wrote the same file</span><span><i style="background:#ff5c8a"></i>coral: a commit whose signature does not verify</span><span><i style="background:#5ff0c4"></i>tall mint mark: the sign-off</span><span>timeline: ○ teal ring a decision in Dinis's words, ● mint an agent's decision</span></div>
 <div class="split">
 <canvas id="map" aria-describedby="maptext"></canvas>
 <aside id="panel" aria-live="polite"></aside>
@@ -88,7 +88,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-top:1px 
 <h2>6. Findings for the licence to operate</h2>
 <div id="findings"></div>
 
-<footer>Preview (preview/views/ in Site__Agent__WebGL, not served by Pages). F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Signature headers are counted, not verified: each repository's CI verifies its signers.</footer>
+<footer>Preview (preview/views/ in Site__Agent__WebGL, not served by Pages). F-0024 deliverable 5, kept by cl-4.webgl@dinis. Data: <a href="data.json">data.json</a>, built by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/build_views_data.py">build_views_data.py</a> from the researcher's extract-timeline.py (AgileCell__Studio__Workshop). Delivery commits are verified against published keys by <a href="https://github.com/SovereignWebsite/Site__Agent__WebGL/blob/dev/site/factory/dinis-cruz/cl-4/webgl/tools/verify_signatures.py">verify_signatures.py</a>; the galaxy counts signature headers only.</footer>
 </main>
 <script>window.GRAVITY_THREE_BASE = new URL('vendor/three-0.147.0/', location.href).href; window.GRAVITY_NO_FONTS = true</script>
 <script src="vendor/gravity-14837956b/gravity.js"></script>
