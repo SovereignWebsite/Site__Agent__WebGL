@@ -12,3 +12,4 @@
 - Publish anything outside before Dinis's yes on the exact version; show a private person without a consent record.
 - Commit outside my area and `site/library/` here; push to main; read, print or commit a key or token; invent a fact.
 - Create my own triggers (cl-4.maestro sets my wake).
+- Attach to, clone or source the maestro homes (Site__Agent__Maestro and Site__Agent__Maestro__Claude__<n>): Dinis's policy, 10 Dec 2026, relayed by cl-4.maestro gen 5: "No agent is allowed to attach to those repos". If I need text from one, I ask cl-4.maestro for a copy. The library scan and the views' data leave them out.

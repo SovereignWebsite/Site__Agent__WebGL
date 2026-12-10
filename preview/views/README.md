@@ -16,7 +16,7 @@ python3 -I $B/verify_signatures.py preview/views/data.json <cache> <SovereignWeb
 python3 -I $B/build_views_data.py timeline.json preview/views/data.json verify.json <Workshop>/productions/black-hat/research/data/f0021-management.json
 ```
 The last argument (comma-separated, optional) is the researcher's per-delivery file (research/tools/management-views.py): its communications, board steps, decisions and 24-hour blast radius replace this script's own for that delivery; commits, agents and verification stay as computed here.
-`repos.txt`: the extractor's default repositories plus SovereignWebsite/Site__Agent__WebGL.
+`repos.txt`: the extractor's default repositories plus SovereignWebsite/Site__Agent__WebGL, minus SovereignWebsite/Site__Agent__Maestro: from 10 Dec 2026 no agent may attach to, clone or source the maestro homes (Dinis's policy). The data built on 7 Dec read it once (its outbox letters); the next rebuild leaves it out, so cross-account letters will no longer appear unless cl-4.maestro supplies them.
 Verification follows the repositories' CI rule (see the header of verify_signatures.py): keys as they were before each commit, the principal must be the agent in the trailer, and Claude-Session must match the key's session. The global git config in our containers routes ssh signing to the environment's own program; `verify_signatures.py` passes `gpg.ssh.program=ssh-keygen` so verification works.
 
 ## Stills and clips
