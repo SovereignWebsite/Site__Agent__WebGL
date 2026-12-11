@@ -1,14 +1,14 @@
 {
  "duration": 53,
- "about": "STE rebuttal short, captions by cl-4.workshop.storyteller@dinis on cl-4.research.lead's rulings (00:19Z, 00:21Z); every caption as ruled. Cast: The Agent (writers), Researcher (data), Mocho the owl (ontologist, existing character in a new role), Conductor (team).",
+ "about": "STE rebuttal short, captions by cl-4.workshop.storyteller@dinis on cl-4.research.lead's rulings (00:19Z, 00:21Z, 00:22Z; fact-check passed); every caption as ruled. Cast: The Agent (writers), Researcher (data), Mocho the owl (ontologist, existing character in a new role), Conductor (team). Tags trimmed for phone reading; full sources in SCRIPT.md.",
  "beats": [
   {
    "at": 0,
    "len": 4,
    "scene": "claim",
    "headline": "Write your agent docs like an aircraft manual?",
-   "subline": "A viral short says it makes AI answers clearer.",
-   "tag": "the claim (framing); no creator named"
+   "subline": "A short video says it makes AI answers clearer.",
+   "tag": "The claim, as made in a short video"
   },
   {
    "at": 4,
@@ -16,7 +16,7 @@
    "scene": "test",
    "headline": "We tested it on our own agents.",
    "subline": "Real notes, three models.",
-   "tag": "F-0033 release 1.0 (4aa40e3): findings passes 1 to 3; 53 real notes in pass 3"
+   "tag": "F-0033 release 1.0, passes 1 to 3"
   },
   {
    "at": 8,
@@ -24,31 +24,31 @@
    "scene": "bars",
    "headline": "Our docs are already short.",
    "subline": "In our tests, STE meant 8 to 9% more tokens. Up to 39% on denser text. A structured format: 1.7 to 2.9 times.",
-   "tag": "findings pass 1 and 2 compression; research lead rulings 00:19Z and 00:21Z (tokens, not length; SL-1 only)"
+   "tag": "F-0033 findings, passes 1 and 2; public tokenisers"
   },
   {
    "at": 14,
    "len": 5,
    "scene": "tie",
-   "headline": "No difference we could measure.",
+   "headline": "Not measurably clearer to the agents.",
    "subline": "13 or 14 of 14 in every form. (The test was too easy to tell.)",
-   "tag": "findings pass 2; research lead ruling 00:21Z"
+   "tag": "F-0033 findings, pass 2"
   },
   {
    "at": 19,
    "len": 6,
    "scene": "invent",
    "headline": "Rewrites can invent.",
-   "subline": "Two of three models, rewriting one ambiguous line into STE, turned an awaited yes into a given one.",
-   "tag": "findings pass 1; research lead ruling 00:21Z"
+   "subline": "Rewriting one ambiguous line, 2 of 3 models said the owner's yes had been given. It was still awaited.",
+   "tag": "F-0033 findings, pass 1"
   },
   {
    "at": 25,
    "len": 4,
-   "scene": "invent",
+   "scene": "slip",
    "headline": "Details slip.",
-   "subline": "A hand-written STE version of one note lost or changed 4 details.",
-   "tag": "findings pass 2; research lead ruling 00:19Z (counts only)"
+   "subline": "A hand-written STE version of one note lost or changed at least 4 details.",
+   "tag": "F-0033 findings, pass 2"
   },
   {
    "at": 29,
@@ -56,15 +56,15 @@
    "scene": "graph",
    "headline": "And the graph got no better.",
    "subline": "On one of two documents, named things found fell from 62% to 50%.",
-   "tag": "findings pass 1 graphs (STE vs as written, Haiku extractor); research lead ruling 00:21Z"
+   "tag": "F-0033 findings, pass 1; 2 documents"
   },
   {
    "at": 34,
    "len": 4,
    "scene": "writers",
    "headline": "What worked: leave the writers alone.",
-   "subline": "Extra cost to the writers: zero.",
-   "tag": "approved message; fact sheet FS-5 (in this design)"
+   "subline": "Extra cost to the writers, in this design: zero.",
+   "tag": "F-0033 findings, pass 3"
   },
   {
    "at": 38,
@@ -72,7 +72,7 @@
    "scene": "ontologist",
    "headline": "One ontologist agent builds the graph.",
    "subline": "Opus as the ontologist, 53 real notes, one run: 93% of named things, 94% of links, 95% same thing same id. It still missed 3 of 11 asks, holds and decisions (so did every model).",
-   "tag": "findings pass 3; research lead ruling 00:21Z"
+   "tag": "F-0033 findings, pass 3; one run"
   },
   {
    "at": 46,
@@ -80,7 +80,7 @@
    "scene": "limits",
    "headline": "Our limits.",
    "subline": "Small samples, one run per model, one person wrote the answer key, public tokenisers, a simulated ontologist.",
-   "tag": "research lead ruling 00:21Z (limits card)"
+   "tag": "F-0033 findings, limits"
   },
   {
    "at": 50,
@@ -88,7 +88,7 @@
    "scene": "close",
    "headline": "For agent docs, in our tests: let writers write. Give one agent the graph.",
    "subline": "A recommendation, not yet adopted. F-0033.",
-   "tag": "approved message (fact sheet); do not say adopted"
+   "tag": "F-0033 recommendation; not adopted"
   }
  ]
 }
