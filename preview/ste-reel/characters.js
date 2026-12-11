@@ -23,7 +23,7 @@ import { loadData, Stage, Director, CH, LABEL } from './vendor/presenters-0.1.0/
 
 export const CAST = ['agent', 'researcher', 'owl', 'conductor']
 const SLOTS = { agent: [-1.25, -0.5], researcher: [1.0, -0.5], owl: [1.35, 0], conductor: [0.05, -0.5] }
-const BAND = { y: 1300, h: 550 }       // the lower third, under the lead's charts
+const BAND0 = { y: 1300, h: 550 }      // default band: the lower third, under the lead's charts (option band: {y, h})
 const BANNER = { y: 20, h: 60 }        // the library's banner, at the top edge, above the headlines (from y 190)
 
 // Per scene: who is on screen (two at most, three at the close), the shot, and the moves (as fractions of the beat).
@@ -54,7 +54,8 @@ export function choreography(beats) {
   return { camera, cues: cues.sort((a, b) => a.t - b.t) }
 }
 
-export async function mount(el, { width = 1080, height = 1920, beats, duration } = {}) {
+export async function mount(el, { width = 1080, height = 1920, beats, duration, band = BAND0, tagScale } = {}) {
+  const BAND = { ...BAND0, ...band }, k = tagScale || Math.min(1, BAND.h / 550)   // tags shrink with a shorter band
   if (!beats || !beats.length) throw new Error('characters.mount: give it the beats')
   const data = await loadData(), all = data.characters.presenters
   const specs = CAST.map((id) => ({ ...all.find((p) => p.id === id), slot: SLOTS[id] }))
@@ -90,8 +91,8 @@ export async function mount(el, { width = 1080, height = 1920, beats, duration }
       if (s[2] > 1 || s[0] < 0 || s[0] > width || s[1] < 0) continue
       n++
       const x = s[0], y = BAND.y + s[1]
-      g.fillStyle = '#ffffff'; g.font = '700 30px Inter, system-ui, sans-serif'; g.fillText(c.spec.name, x, y - 34)
-      g.fillStyle = '#cfdcee'; g.font = '400 22px Inter, system-ui, sans-serif'; g.fillText(LABEL, x, y - 8)
+      g.fillStyle = '#ffffff'; g.font = `700 ${Math.round(30 * k)}px Inter, system-ui, sans-serif`; g.fillText(c.spec.name, x, y - 34 * k)
+      g.fillStyle = '#cfdcee'; g.font = `400 ${Math.round(22 * k)}px Inter, system-ui, sans-serif`; g.fillText(LABEL, x, y - 8 * k)
     }
     g.restore()
     // the library's banner, always shown (it cannot be turned off in the library either)

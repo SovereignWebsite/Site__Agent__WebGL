@@ -6,7 +6,8 @@
 // The cast layer over a stand-in page (dark background, a grey block where the lead's charts go). ?t=40 for one moment.
 import { mount } from './characters.js'
 const B = await fetch('beats.sample.json').then((r) => r.json())
-const cast = await mount(document.body, { width: 1080, height: 1920, beats: B.beats, duration: B.duration })
+const q = new URLSearchParams(location.search), band = q.get('band') ? (([y, h]) => ({ y: +y, h: +h }))(q.get('band').split(',')) : undefined
+const cast = await mount(document.body, { width: 1080, height: 1920, beats: B.beats, duration: B.duration, band })
 const g = document.getElementById('c').getContext('2d')
 window.seek = (t) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, 1080, 1920); g.fillStyle = '#0d1626'; g.fillRect(60, 190, 960, 1060); cast.renderAt(t); g.drawImage(cast.canvas, 0, 0) }
 window.duration = B.duration; window.seek(+(new URLSearchParams(location.search).get('t') || 0)); window.__ready(true)
