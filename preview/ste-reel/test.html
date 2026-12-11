@@ -1,13 +1,13 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Cast test</title>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Cast layer test</title>
 <style>html,body{margin:0;background:#05080f}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>window.filmReady = new Promise((ok) => { window.__ready = ok })</script>
 <script type="module">
-// The cast alone, on the beats, in the band the lead's page would give it. ?t=12 draws one moment.
-import { mountCast } from './characters.js'
+// The cast layer over a stand-in page (dark background, a grey block where the lead's charts go). ?t=40 for one moment.
+import { mount } from './characters.js'
 const B = await fetch('beats.sample.json').then((r) => r.json())
-const cast = await mountCast({ beats: B.beats, duration: B.duration })
+const cast = await mount(document.body, { width: 1080, height: 1920, beats: B.beats, duration: B.duration })
 const g = document.getElementById('c').getContext('2d')
-window.seek = (t) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, 1080, 1920); g.fillStyle = '#8fa0bd'; g.font = '700 40px Inter,system-ui'; const b = B.beats.filter((x) => x.at <= t).pop(); g.fillText((b ? b.scene + ': ' + b.headline : ''), 40, 120, 1000); cast.drawInto(g, t, 0, 1160) }
+window.seek = (t) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, 1080, 1920); g.fillStyle = '#0d1626'; g.fillRect(60, 190, 960, 1060); cast.renderAt(t); g.drawImage(cast.canvas, 0, 0) }
 window.duration = B.duration; window.seek(+(new URLSearchParams(location.search).get('t') || 0)); window.__ready(true)
 </script></body></html>
